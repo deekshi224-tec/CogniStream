@@ -1,0 +1,53 @@
+"""Analytics API endpoints for CogniStream."""
+
+from __future__ import annotations
+
+from fastapi import APIRouter, Query
+
+from backend.app.repository import CogniStreamRepository
+
+router = APIRouter(prefix="/api/v1", tags=["analytics"])
+repo = CogniStreamRepository()
+
+
+@router.get("/overview")
+def get_overview(
+    team_id: str = Query(default="all"),
+    days: int = Query(default=14, ge=1, le=60),
+):
+    return repo.get_overview(team_id=team_id, days=days)
+
+
+@router.get("/teams")
+def get_teams(days: int = Query(default=14, ge=1, le=60)):
+    return repo.get_team_comparison(days=days)
+
+
+@router.get("/context-switching")
+def get_context_switching(
+    team_id: str = Query(default="all"),
+    days: int = Query(default=14, ge=1, le=60),
+):
+    return repo.get_context_switching(team_id=team_id, days=days)
+
+
+@router.get("/flow-blocks")
+def get_flow_blocks(
+    team_id: str = Query(default="all"),
+    developer_id: str = Query(default="all"),
+    days: int = Query(default=7, ge=1, le=60),
+):
+    return repo.get_flow_blocks(team_id=team_id, developer_id=developer_id, days=days)
+
+
+@router.get("/developers")
+def get_developers(
+    team_id: str = Query(default="all"),
+    days: int = Query(default=14, ge=1, le=60),
+):
+    return repo.get_developers(team_id=team_id, days=days)
+
+
+@router.get("/output-vs-flow")
+def get_output_vs_flow(days: int = Query(default=14, ge=1, le=60)):
+    return repo.get_team_comparison(days=days)

@@ -1,0 +1,490 @@
+"""Unified OLAP analytics repository supporting Polars Parquet (local) and ClickHouse."""
+
+from __future__ import annotations
+
+import json
+import os
+import time
+from datetime import timedelta
+from pathlib import Path
+from typing import Any
+
+import polars as pl
+
+from pipeline.config import DEVELOPERS, PROCESSED_DIR, TEAMS
+from pipeline.run_pipeline import run_etl_pipeline
+from pipeline.transforms.policy_simulator import PolicyConfig, simulate_notification_policy
+
+TRIGGER_LABELS: dict[str, str] = {
+    "slack_ci_cd": "Automated CI/CD Slack Alerts",
+    "slack_dm": "Slack Direct Messages",
+    "slack_channel": "Slack @channel Mentions",
+    "jira_escalation": "Jira Priority Escalations",
+    "github_pr_ping": "Urgent GitHub PR Pings",
+}
+
+
+class CogniStreamRepository:
+    """Serves sub-second cognitive flow & friction analytics from Polars/Parquet or ClickHouse."""
+
+    def __init__(self, processed_dir: Path = PROCESSED_DIR) -> None:
+        self.processed_dir = processed_dir
+        self.backend = os.getenv("COGNISTREAM_BACKEND", "local").lower()
+
+    def ensure_initialized(self) -> None:
+        required = [
+            self.processed_dir / "raw_events.parquet",
+            self.processed_dir / "flow_blocks.parquet",
+            self.processed_dir / "interruption_events.parquet",
+        ]
+        if not all(p.exists() for p in required):
+            run_etl_pipeline(trigger="auto_bootstrap")
+
+    def _load_tables(self) -> tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame]:
+        self.ensure_initialized()
+        events_df = pl.read_parquet(self.processed_dir / "raw_events.parquet")
+        flow_df = pl.read_parquet(self.processed_dir / "flow_blocks.parquet")
+        int_df = pl.read_parquet(self.processed_dir / "interruption_events.parquet")
+        return events_df, flow_df, int_df
+
+    def _filter_scope(
+        self,
+        events_df: pl.DataFrame,
+        flow_df: pl.DataFrame,
+        int_df: pl.DataFrame,
+        team_id: str = "all",
+        days: int = 14,
+    ) -> tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame]:
+        if not events_df.is_empty():
+            max_date = events_df["event_date"].max()
+            cutoff = max_date - timedelta(days=days - 1)
+            events_df = events_df.filter(pl.col("event_date") >= cutoff)
+            flow_df = flow_df.filter(pl.col("block_date") >= cutoff)
+            int_df = int_df.filter(pl.col("event_date") >= cutoff)
+
+        if team_id and team_id != "all":
+            events_df = events_df.filter(pl.col("team_id") == team_id)
+            flow_df = flow_df.filter(pl.col("team_id") == team_id)
+            int_df = int_df.filter(pl.col("team_id") == team_id)
+
+        return events_df, flow_df, int_df
+
+    def get_health(self) -> dict[str, Any]:
+        events_df, flow_df, int_df = self._load_tables()
+        runs = self._read_runs()
+        return {
+            "status": "ok",
+            "backend": self.backend,
+            "total_raw_events": events_df.height,
+            "total_flow_blocks": flow_df.height,
+            "total_interruptions": int_df.height,
+            "last_run_id": runs[0]["run_id"] if runs else None,
+        }
+
+    def get_overview(self, team_id: str = "all", days: int = 14) -> dict[str, Any]:
+        t0 = time.perf_counter()
+        events_df, flow_df, int_df = self._filter_scope(*self._load_tables(), team_id=team_id, days=days)
+
+        total_ide_mins = float(flow_df["duration_mins"].sum()) if not flow_df.is_empty() else 0.0
+        deep_flow_mins = (
+            float(flow_df.filter(pl.col("is_deep_flow") == 1)["duration_mins"].sum())
+            if not flow_df.is_empty()
+            else 0.0
+        )
+        tax_mins = float(flow_df["recovery_tax_mins"].sum()) if not flow_df.is_empty() else 0.0
+
+        peak_flow = flow_df.filter(pl.col("is_peak_window") == 1) if not flow_df.is_empty() else flow_df
+        peak_dur = float(peak_flow["duration_mins"].sum()) if not peak_flow.is_empty() else 0.0
+        peak_tax = float(peak_flow["recovery_tax_mins"].sum()) if not peak_flow.is_empty() else 0.0
+        peak_loss_pct = (peak_tax / (peak_dur + peak_tax) * 100.0) if (peak_dur + peak_tax) > 0 else 0.0
+
+        # Share of peak cognitive loss directly caused by automated CI/CD Slack alerts
+        ci_cd_tax = (
+            float(
+                int_df.filter((pl.col("in_peak_flow") == 1) & (pl.col("trigger_source") == "slack_ci_cd"))[
+                    "lost_flow_mins"
+                ].sum()
+            )
+            if not int_df.is_empty()
+            else 0.0
+        )
+        ci_cd_peak_loss_pct = (ci_cd_tax / (peak_dur + peak_tax) * 100.0) if (peak_dur + peak_tax) > 0 else 0.0
+
+        total_commits = events_df.filter(pl.col("event_type") == "commit").height if not events_df.is_empty() else 0
+        tickets_closed = (
+            events_df.filter(pl.col("event_type") == "ticket_closed").height if not events_df.is_empty() else 0
+        )
+
+        # Daily time-series trend for Tremor AreaChart
+        daily_trend: list[dict[str, Any]] = []
+        if not flow_df.is_empty():
+            daily_agg = (
+                flow_df.group_by("block_date")
+                .agg(
+                    (pl.col("duration_mins").sum() / 60.0).alias("ide_hours"),
+                    (
+                        pl.when(pl.col("is_deep_flow") == 1)
+                        .then(pl.col("duration_mins"))
+                        .otherwise(0.0)
+                        .sum()
+                        / 60.0
+                    ).alias("deep_flow_hours"),
+                    (pl.col("recovery_tax_mins").sum() / 60.0).alias("context_tax_hours"),
+                    pl.col("cognitive_load_score").mean().alias("cognitive_load"),
+                )
+                .sort("block_date")
+            )
+            for row in daily_agg.iter_rows(named=True):
+                daily_trend.append(
+                    {
+                        "date": row["block_date"].strftime("%b %d"),
+                        "iso_date": row["block_date"].isoformat(),
+                        "Deep Flow (hrs)": round(row["deep_flow_hours"], 1),
+                        "Context-Switching Tax (hrs)": round(row["context_tax_hours"], 1),
+                        "Total IDE (hrs)": round(row["ide_hours"], 1),
+                        "Cognitive Load": round(row["cognitive_load"], 1),
+                    }
+                )
+
+        return {
+            "team_id": team_id,
+            "days": days,
+            "query_ms": round((time.perf_counter() - t0) * 1000, 2),
+            "kpis": {
+                "total_ide_hours": round(total_ide_mins / 60.0, 1),
+                "deep_flow_hours": round(deep_flow_mins / 60.0, 1),
+                "deep_flow_pct": round((deep_flow_mins / total_ide_mins * 100.0) if total_ide_mins > 0 else 0.0, 1),
+                "deep_flow_blocks_count": int(flow_df.filter(pl.col("is_deep_flow") == 1).height) if not flow_df.is_empty() else 0,
+                "context_switching_tax_hours": round(tax_mins / 60.0, 1),
+                "peak_flow_loss_pct": round(peak_loss_pct, 1),
+                "ci_cd_peak_loss_pct": round(ci_cd_peak_loss_pct, 1),
+                "avg_cognitive_load": round(float(flow_df["cognitive_load_score"].mean() or 0.0), 1) if not flow_df.is_empty() else 0.0,
+                "interruptions_count": int_df.height,
+                "total_commits": total_commits,
+                "tickets_closed": tickets_closed,
+            },
+            "teams": [{"id": "all", "name": "All Engineering Teams"}]
+            + [{"id": tid, "name": tname} for tid, tname in TEAMS.items()],
+            "daily_trend": daily_trend,
+        }
+
+    def get_team_comparison(self, days: int = 14) -> dict[str, Any]:
+        events_df, flow_df, int_df = self._filter_scope(*self._load_tables(), team_id="all", days=days)
+
+        rows: list[dict[str, Any]] = []
+        for team_id, team_name in TEAMS.items():
+            t_flow = flow_df.filter(pl.col("team_id") == team_id)
+            t_int = int_df.filter(pl.col("team_id") == team_id)
+            t_ev = events_df.filter(pl.col("team_id") == team_id)
+
+            ide_mins = float(t_flow["duration_mins"].sum()) if not t_flow.is_empty() else 0.0
+            deep_mins = float(t_flow.filter(pl.col("is_deep_flow") == 1)["duration_mins"].sum()) if not t_flow.is_empty() else 0.0
+            tax_mins = float(t_flow["recovery_tax_mins"].sum()) if not t_flow.is_empty() else 0.0
+
+            peak = t_flow.filter(pl.col("is_peak_window") == 1)
+            peak_dur = float(peak["duration_mins"].sum()) if not peak.is_empty() else 0.0
+            peak_tax = float(peak["recovery_tax_mins"].sum()) if not peak.is_empty() else 0.0
+            peak_loss = (peak_tax / (peak_dur + peak_tax) * 100.0) if (peak_dur + peak_tax) > 0 else 0.0
+
+            ci_cd_tax = (
+                float(
+                    t_int.filter((pl.col("in_peak_flow") == 1) & (pl.col("trigger_source") == "slack_ci_cd"))[
+                        "lost_flow_mins"
+                    ].sum()
+                )
+                if not t_int.is_empty()
+                else 0.0
+            )
+            ci_cd_loss_pct = (ci_cd_tax / (peak_dur + peak_tax) * 100.0) if (peak_dur + peak_tax) > 0 else 0.0
+
+            commits = t_ev.filter(pl.col("event_type") == "commit").height
+            loc = int(t_ev.filter(pl.col("event_type") == "commit")["lines_changed"].sum() or 0)
+            tickets = t_ev.filter(pl.col("event_type") == "ticket_closed").height
+
+            top_trigger = "None"
+            if not t_int.is_empty():
+                top_row = (
+                    t_int.group_by("trigger_source")
+                    .agg(pl.col("lost_flow_mins").sum().alias("lost"))
+                    .sort("lost", descending=True)
+                    .row(0, named=True)
+                )
+                top_trigger = TRIGGER_LABELS.get(top_row["trigger_source"], top_row["trigger_source"])
+
+            rows.append(
+                {
+                    "team_id": team_id,
+                    "team_name": team_name,
+                    "ide_hours": round(ide_mins / 60.0, 1),
+                    "deep_flow_hours": round(deep_mins / 60.0, 1),
+                    "deep_flow_pct": round((deep_mins / ide_mins * 100.0) if ide_mins > 0 else 0.0, 1),
+                    "deep_flow_blocks": int(t_flow.filter(pl.col("is_deep_flow") == 1).height),
+                    "context_tax_hours": round(tax_mins / 60.0, 1),
+                    "peak_flow_loss_pct": round(peak_loss, 1),
+                    "ci_cd_peak_loss_pct": round(ci_cd_loss_pct, 1),
+                    "avg_cognitive_load": round(float(t_flow["cognitive_load_score"].mean() or 0.0), 1),
+                    "commits": commits,
+                    "loc_changed": loc,
+                    "tickets_closed": tickets,
+                    "interruptions": t_int.height,
+                    "top_blocker": top_trigger,
+                }
+            )
+
+        return {"days": days, "teams": rows}
+
+    def get_context_switching(self, team_id: str = "all", days: int = 14) -> dict[str, Any]:
+        _, flow_df, int_df = self._filter_scope(*self._load_tables(), team_id=team_id, days=days)
+
+        by_trigger: list[dict[str, Any]] = []
+        if not int_df.is_empty():
+            total_lost = float(int_df["lost_flow_mins"].sum() or 1.0)
+            agg = (
+                int_df.group_by("trigger_source")
+                .agg(
+                    pl.len().alias("count"),
+                    (pl.col("lost_flow_mins").sum() / 60.0).alias("lost_hours"),
+                    (pl.col("recovery_tax_mins").sum() / 60.0).alias("recovery_hours"),
+                    (pl.col("in_peak_flow").mean() * 100.0).alias("peak_pct"),
+                )
+                .sort("lost_hours", descending=True)
+            )
+            for row in agg.iter_rows(named=True):
+                by_trigger.append(
+                    {
+                        "trigger_source": row["trigger_source"],
+                        "name": TRIGGER_LABELS.get(row["trigger_source"], row["trigger_source"]),
+                        "count": row["count"],
+                        "lost_hours": round(row["lost_hours"], 1),
+                        "recovery_hours": round(row["recovery_hours"], 1),
+                        "share_pct": round((row["lost_hours"] * 60.0 / total_lost) * 100.0, 1),
+                        "peak_pct": round(row["peak_pct"], 1),
+                    }
+                )
+
+        # Hourly breakdown (09:00 - 17:00) for stacked friction chart
+        hourly: list[dict[str, Any]] = []
+        for hr in range(9, 18):
+            hr_df = int_df.filter(pl.col("hour_of_day") == hr) if not int_df.is_empty() else int_df
+            ci_cd_mins = float(hr_df.filter(pl.col("trigger_source") == "slack_ci_cd")["lost_flow_mins"].sum()) if not hr_df.is_empty() else 0.0
+            dm_mins = float(hr_df.filter(pl.col("trigger_source").is_in(["slack_dm", "slack_channel"]))["lost_flow_mins"].sum()) if not hr_df.is_empty() else 0.0
+            jira_pr_mins = float(hr_df.filter(pl.col("trigger_source").is_in(["jira_escalation", "github_pr_ping"]))["lost_flow_mins"].sum()) if not hr_df.is_empty() else 0.0
+            hourly.append(
+                {
+                    "hour": f"{hr:02d}:00",
+                    "CI/CD Slack Alerts (hrs)": round(ci_cd_mins / 60.0, 2),
+                    "Slack DMs & Mentions (hrs)": round(dm_mins / 60.0, 2),
+                    "Jira & PR Escalations (hrs)": round(jira_pr_mins / 60.0, 2),
+                    "total_interruptions": hr_df.height if not hr_df.is_empty() else 0,
+                }
+            )
+
+        recent_events: list[dict[str, Any]] = []
+        if not int_df.is_empty():
+            for row in int_df.sort("timestamp", descending=True).head(30).iter_rows(named=True):
+                recent_events.append(
+                    {
+                        "interruption_id": row["interruption_id"],
+                        "timestamp": row["timestamp"].isoformat(),
+                        "developer_name": row["developer_name"],
+                        "team_name": row["team_name"],
+                        "trigger_label": TRIGGER_LABELS.get(row["trigger_source"], row["trigger_source"]),
+                        "trigger_source": row["trigger_source"],
+                        "channel_or_repo": row["channel_or_repo"],
+                        "summary": row["summary"],
+                        "prior_streak_mins": round(row["prior_streak_mins"], 0),
+                        "lost_flow_mins": round(row["lost_flow_mins"], 0),
+                        "in_peak_flow": bool(row["in_peak_flow"]),
+                    }
+                )
+
+        # Average block duration before interruption vs uninterrupted
+        avg_fragmented_mins = (
+            round(float(flow_df.filter(pl.col("interrupted_by") != "none")["duration_mins"].mean() or 0.0), 1)
+            if not flow_df.is_empty()
+            else 0.0
+        )
+
+        return {
+            "team_id": team_id,
+            "days": days,
+            "avg_time_before_interruption_mins": avg_fragmented_mins,
+            "by_trigger": by_trigger,
+            "hourly_friction": hourly,
+            "recent_interruptions": recent_events,
+        }
+
+    def get_flow_blocks(
+        self,
+        team_id: str = "all",
+        developer_id: str = "all",
+        days: int = 7,
+    ) -> dict[str, Any]:
+        _, flow_df, int_df = self._filter_scope(*self._load_tables(), team_id=team_id, days=days)
+        if developer_id and developer_id != "all":
+            flow_df = flow_df.filter(pl.col("developer_id") == developer_id)
+            int_df = int_df.filter(pl.col("developer_id") == developer_id)
+
+        # Build latest workday timeline tracks per developer for visual block inspection
+        latest_date = flow_df["block_date"].max() if not flow_df.is_empty() else None
+        day_blocks: list[dict[str, Any]] = []
+        if latest_date is not None:
+            latest_df = flow_df.filter(pl.col("block_date") == latest_date).sort(["team_id", "developer_id", "start_time"])
+            for dev_id_val, group in latest_df.group_by("developer_id", maintain_order=True):
+                first = group.row(0, named=True)
+                segments = []
+                tracker = []
+                for blk in group.iter_rows(named=True):
+                    is_deep = blk["is_deep_flow"] == 1
+                    status_color = "emerald" if is_deep else ("rose" if blk["interrupted_by"] == "slack_ci_cd" else "amber")
+                    label = (
+                        f"{blk['start_time'].strftime('%H:%M')}–{blk['end_time'].strftime('%H:%M')} · "
+                        f"{round(blk['duration_mins'])}m "
+                        + ("(Deep Flow 90m+)" if is_deep else f"(Broken by {TRIGGER_LABELS.get(blk['interrupted_by'], blk['interrupted_by'])})")
+                    )
+                    tracker.append({"color": status_color, "tooltip": label})
+                    segments.append(
+                        {
+                            "block_id": blk["block_id"],
+                            "start": blk["start_time"].strftime("%H:%M"),
+                            "end": blk["end_time"].strftime("%H:%M"),
+                            "duration_mins": round(blk["duration_mins"], 1),
+                            "is_deep_flow": is_deep,
+                            "interrupted_by": blk["interrupted_by"],
+                            "recovery_tax_mins": round(blk["recovery_tax_mins"], 1),
+                            "cognitive_load_score": blk["cognitive_load_score"],
+                        }
+                    )
+                day_blocks.append(
+                    {
+                        "developer_id": first["developer_id"],
+                        "developer_name": first["developer_name"],
+                        "team_id": first["team_id"],
+                        "team_name": first["team_name"],
+                        "date": latest_date.isoformat(),
+                        "tracker": tracker,
+                        "segments": segments,
+                    }
+                )
+
+        # Distribution histogram of block lengths
+        buckets = [
+            ("< 30m (Severely Fragmented)", 0, 30),
+            ("30–60m (Interrupted)", 30, 60),
+            ("60–89m (Near-Flow Cut Short)", 60, 90),
+            ("90m+ (Uninterrupted Deep Flow)", 90, 9999),
+        ]
+        distribution = []
+        for label, lo, hi in buckets:
+            cnt = (
+                flow_df.filter((pl.col("duration_mins") >= lo) & (pl.col("duration_mins") < hi)).height
+                if not flow_df.is_empty()
+                else 0
+            )
+            distribution.append({"bucket": label, "Blocks": cnt})
+
+        return {
+            "latest_date": latest_date.isoformat() if latest_date else None,
+            "duration_distribution": distribution,
+            "developer_timelines": day_blocks,
+        }
+
+    def get_developers(self, team_id: str = "all", days: int = 14) -> dict[str, Any]:
+        events_df, flow_df, int_df = self._filter_scope(*self._load_tables(), team_id=team_id, days=days)
+        results: list[dict[str, Any]] = []
+
+        for dev in DEVELOPERS:
+            if team_id != "all" and dev.team_id != team_id:
+                continue
+            d_flow = flow_df.filter(pl.col("developer_id") == dev.developer_id)
+            d_int = int_df.filter(pl.col("developer_id") == dev.developer_id)
+            d_ev = events_df.filter(pl.col("developer_id") == dev.developer_id)
+
+            ide_mins = float(d_flow["duration_mins"].sum()) if not d_flow.is_empty() else 0.0
+            deep_mins = float(d_flow.filter(pl.col("is_deep_flow") == 1)["duration_mins"].sum()) if not d_flow.is_empty() else 0.0
+            tax_mins = float(d_flow["recovery_tax_mins"].sum()) if not d_flow.is_empty() else 0.0
+            cog_load = float(d_flow["cognitive_load_score"].mean() or 0.0) if not d_flow.is_empty() else 0.0
+
+            risk = "Critical" if cog_load >= 66 else ("Elevated" if cog_load >= 50 else "Optimal")
+            top_trigger = "None"
+            if not d_int.is_empty():
+                top_src = (
+                    d_int.group_by("trigger_source")
+                    .agg(pl.col("lost_flow_mins").sum().alias("lost"))
+                    .sort("lost", descending=True)
+                    .row(0, named=True)["trigger_source"]
+                )
+                top_trigger = TRIGGER_LABELS.get(top_src, top_src)
+
+            results.append(
+                {
+                    "developer_id": dev.developer_id,
+                    "name": dev.name,
+                    "role": dev.role,
+                    "team_id": dev.team_id,
+                    "team_name": dev.team_name,
+                    "primary_repo": dev.primary_repo,
+                    "ide_hours": round(ide_mins / 60.0, 1),
+                    "deep_flow_hours": round(deep_mins / 60.0, 1),
+                    "deep_flow_pct": round((deep_mins / ide_mins * 100.0) if ide_mins > 0 else 0.0, 1),
+                    "deep_flow_blocks": int(d_flow.filter(pl.col("is_deep_flow") == 1).height) if not d_flow.is_empty() else 0,
+                    "context_tax_hours": round(tax_mins / 60.0, 1),
+                    "interruptions": d_int.height,
+                    "avg_cognitive_load": round(cog_load, 1),
+                    "burnout_risk": risk,
+                    "top_interruption_trigger": top_trigger,
+                    "commits": d_ev.filter(pl.col("event_type") == "commit").height,
+                }
+            )
+
+        results.sort(key=lambda r: r["avg_cognitive_load"], reverse=True)
+        return {"developers": results}
+
+    def simulate_policy(self, config: PolicyConfig) -> dict[str, Any]:
+        events_df, _, _ = self._load_tables()
+        return simulate_notification_policy(events_df, config)
+
+    def _read_runs(self) -> list[dict[str, Any]]:
+        meta_path = self.processed_dir / "pipeline_runs.json"
+        if not meta_path.exists():
+            return []
+        try:
+            return json.loads(meta_path.read_text(encoding="utf-8"))
+        except Exception:
+            return []
+
+    def get_pipeline_audit(self) -> dict[str, Any]:
+        self.ensure_initialized()
+        events_df, flow_df, int_df = self._load_tables()
+        runs = self._read_runs()
+        schema_path = Path(__file__).resolve().parents[2] / "clickhouse" / "init" / "01_schema.sql"
+        schema_sql = schema_path.read_text(encoding="utf-8") if schema_path.exists() else ""
+
+        return {
+            "dag_id": "cognistream_daily_cognitive_flow_etl",
+            "schedule": "@daily (02:00 UTC)",
+            "backend_mode": self.backend,
+            "dag_tasks": [
+                {"id": "extract_github_events", "upstream": [], "engine": "Python REST Extractor"},
+                {"id": "extract_slack_events", "upstream": [], "engine": "Python Slack Events Extractor"},
+                {"id": "extract_jira_events", "upstream": [], "engine": "Python Jira Cloud Extractor"},
+                {"id": "extract_ide_activity", "upstream": [], "engine": "VSCode Activity Watch Extractor"},
+                {
+                    "id": "polars_flow_calc_and_clickhouse_load",
+                    "upstream": [
+                        "extract_github_events",
+                        "extract_slack_events",
+                        "extract_jira_events",
+                        "extract_ide_activity",
+                    ],
+                    "engine": "Polars Vectorized Engine -> ClickHouse MergeTree",
+                },
+            ],
+            "table_stats": [
+                {"table": "cognistream.raw_events", "engine": "ReplacingMergeTree", "rows": events_df.height, "partition_by": "toYYYYMM(timestamp)"},
+                {"table": "cognistream.flow_blocks", "engine": "ReplacingMergeTree", "rows": flow_df.height, "partition_by": "toYYYYMM(start_time)"},
+                {"table": "cognistream.interruption_events", "engine": "ReplacingMergeTree", "rows": int_df.height, "partition_by": "toYYYYMM(timestamp)"},
+            ],
+            "recent_runs": runs[:10],
+            "clickhouse_schema_sql": schema_sql,
+        }

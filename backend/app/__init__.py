@@ -1,0 +1,1 @@
+"""CogniStream FastAPI backend package."""

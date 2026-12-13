@@ -1,0 +1,63 @@
+"""FastAPI integration tests covering all CogniStream analytics, simulator, and pipeline endpoints."""
+
+from __future__ import annotations
+
+from fastapi.testclient import TestClient
+
+from backend.app.main import app
+
+client = TestClient(app)
+
+
+def test_health_and_overview_endpoints():
+    health = client.get("/api/v1/health")
+    assert health.status_code == 200
+    body = health.json()
+    assert body["status"] == "ok"
+    assert body["total_raw_events"] > 0
+
+    ov = client.get("/api/v1/overview?team_id=team-alpha&days=14")
+    assert ov.status_code == 200
+    ov_json = ov.json()
+    assert ov_json["kpis"]["ci_cd_peak_loss_pct"] >= 35.0
+    assert len(ov_json["daily_trend"]) >= 5
+
+
+def test_teams_context_flow_developers_and_audit():
+    teams = client.get("/api/v1/teams?days=14")
+    assert teams.status_code == 200
+    assert len(teams.json()["teams"]) == 3
+
+    ctx = client.get("/api/v1/context-switching?team_id=team-alpha&days=14")
+    assert ctx.status_code == 200
+    assert ctx.json()["by_trigger"][0]["trigger_source"] == "slack_ci_cd"
+
+    fb = client.get("/api/v1/flow-blocks?team_id=all&days=7")
+    assert fb.status_code == 200
+    assert len(fb.json()["developer_timelines"]) == 12
+
+    devs = client.get("/api/v1/developers?team_id=all&days=14")
+    assert devs.status_code == 200
+    assert len(devs.json()["developers"]) == 12
+
+    audit = client.get("/api/v1/pipeline/audit")
+    assert audit.status_code == 200
+    assert audit.json()["dag_id"] == "cognistream_daily_cognitive_flow_etl"
+
+
+def test_policy_simulator_endpoint():
+    resp = client.post(
+        "/api/v1/simulator/policy",
+        json={
+            "team_id": "team-alpha",
+            "batch_ci_cd_alerts": True,
+            "protect_morning_focus": True,
+            "protect_afternoon_focus": False,
+            "mute_human_dms_in_flow": False,
+            "defer_jira_escalations": False,
+        },
+    )
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["delta"]["deep_flow_hours_gained"] > 0
+    assert data["delta"]["tax_hours_saved"] > 0

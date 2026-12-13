@@ -1,0 +1,4682 @@
+[
+  {
+    "event_id": "jira-close-dev-a1-20261130-0",
+    "timestamp": "2026-11-30T11:32:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2920",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a1-20261130-1",
+    "timestamp": "2026-11-30T16:26:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2087",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a2-20261130-0",
+    "timestamp": "2026-11-30T11:34:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a2",
+    "developer_name": "Liam O'Connor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2816",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-a2-20261130",
+    "timestamp": "2026-11-30T10:30:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a2",
+    "developer_name": "Liam O'Connor",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4642",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261130-0",
+    "timestamp": "2026-11-30T11:29:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2406",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261130-1",
+    "timestamp": "2026-11-30T11:28:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2330",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261130-2",
+    "timestamp": "2026-11-30T16:19:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3644",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261130-0",
+    "timestamp": "2026-11-30T11:40:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2190",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261130-1",
+    "timestamp": "2026-11-30T16:43:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2546",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261130-2",
+    "timestamp": "2026-11-30T16:40:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3332",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b1-20261130-0",
+    "timestamp": "2026-11-30T11:33:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2620",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b1-20261130",
+    "timestamp": "2026-11-30T10:45:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4275",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b2-20261130-0",
+    "timestamp": "2026-11-30T16:30:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b2",
+    "developer_name": "Marcus Chen",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3383",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b2-20261130-1",
+    "timestamp": "2026-11-30T16:26:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b2",
+    "developer_name": "Marcus Chen",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2983",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b2-20261130",
+    "timestamp": "2026-11-30T10:39:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b2",
+    "developer_name": "Marcus Chen",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4832",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b3-20261130-0",
+    "timestamp": "2026-11-30T11:28:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3772",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b3-20261130",
+    "timestamp": "2026-11-30T10:12:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4965",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b4-20261130-0",
+    "timestamp": "2026-11-30T11:15:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3186",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b4-20261130",
+    "timestamp": "2026-11-30T10:31:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4129",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c1-20261130-0",
+    "timestamp": "2026-11-30T11:15:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c1",
+    "developer_name": "Aria Montgomery",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2839",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c1-20261130-1",
+    "timestamp": "2026-11-30T16:49:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c1",
+    "developer_name": "Aria Montgomery",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1467",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c2-20261130-0",
+    "timestamp": "2026-11-30T16:30:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c2",
+    "developer_name": "Julian Brooks",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3795",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c2-20261130-1",
+    "timestamp": "2026-11-30T11:39:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c2",
+    "developer_name": "Julian Brooks",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1833",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c3-20261130-0",
+    "timestamp": "2026-11-30T16:10:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c3",
+    "developer_name": "Zara Al-Mansoor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3945",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c3-20261130-1",
+    "timestamp": "2026-11-30T16:17:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c3",
+    "developer_name": "Zara Al-Mansoor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2154",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-c3-20261130",
+    "timestamp": "2026-11-30T10:22:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c3",
+    "developer_name": "Zara Al-Mansoor",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4301",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c4-20261130-0",
+    "timestamp": "2026-11-30T16:30:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c4",
+    "developer_name": "Theo Alvarez",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1736",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a1-20261201-0",
+    "timestamp": "2026-12-01T16:20:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3320",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a1-20261201-1",
+    "timestamp": "2026-12-01T11:29:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3260",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-a1-20261201",
+    "timestamp": "2026-12-01T15:16:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4352",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a2-20261201-0",
+    "timestamp": "2026-12-01T11:50:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a2",
+    "developer_name": "Liam O'Connor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1432",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a2-20261201-1",
+    "timestamp": "2026-12-01T16:17:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a2",
+    "developer_name": "Liam O'Connor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2127",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261201-0",
+    "timestamp": "2026-12-01T11:37:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1796",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261201-1",
+    "timestamp": "2026-12-01T16:50:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3495",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261201-2",
+    "timestamp": "2026-12-01T16:42:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2293",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261201-0",
+    "timestamp": "2026-12-01T11:32:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2461",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261201-1",
+    "timestamp": "2026-12-01T16:36:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3604",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261201-2",
+    "timestamp": "2026-12-01T11:38:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3974",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-a4-20261201",
+    "timestamp": "2026-12-01T10:14:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4385",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b1-20261201-0",
+    "timestamp": "2026-12-01T16:21:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2225",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b1-20261201-1",
+    "timestamp": "2026-12-01T16:33:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1951",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b1-20261201",
+    "timestamp": "2026-12-01T10:26:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4017",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b2-20261201-0",
+    "timestamp": "2026-12-01T16:43:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b2",
+    "developer_name": "Marcus Chen",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1937",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b3-20261201-0",
+    "timestamp": "2026-12-01T11:20:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2550",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b3-20261201",
+    "timestamp": "2026-12-01T15:31:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4762",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b4-20261201-0",
+    "timestamp": "2026-12-01T11:23:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2957",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b4-20261201",
+    "timestamp": "2026-12-01T10:31:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4806",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c1-20261201-0",
+    "timestamp": "2026-12-01T11:40:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c1",
+    "developer_name": "Aria Montgomery",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2959",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c1-20261201-1",
+    "timestamp": "2026-12-01T11:29:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c1",
+    "developer_name": "Aria Montgomery",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3450",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c2-20261201-0",
+    "timestamp": "2026-12-01T16:29:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c2",
+    "developer_name": "Julian Brooks",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1661",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-c2-20261201",
+    "timestamp": "2026-12-01T15:45:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c2",
+    "developer_name": "Julian Brooks",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4246",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c3-20261201-0",
+    "timestamp": "2026-12-01T11:25:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c3",
+    "developer_name": "Zara Al-Mansoor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2987",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c3-20261201-1",
+    "timestamp": "2026-12-01T11:22:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c3",
+    "developer_name": "Zara Al-Mansoor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2411",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-c3-20261201",
+    "timestamp": "2026-12-01T15:42:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c3",
+    "developer_name": "Zara Al-Mansoor",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4213",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c4-20261201-0",
+    "timestamp": "2026-12-01T16:14:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c4",
+    "developer_name": "Theo Alvarez",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2523",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c4-20261201-1",
+    "timestamp": "2026-12-01T11:17:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c4",
+    "developer_name": "Theo Alvarez",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2941",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a1-20261202-0",
+    "timestamp": "2026-12-02T11:50:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3320",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a2-20261202-0",
+    "timestamp": "2026-12-02T11:19:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a2",
+    "developer_name": "Liam O'Connor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2188",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261202-0",
+    "timestamp": "2026-12-02T16:15:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3650",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-a3-20261202",
+    "timestamp": "2026-12-02T10:25:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4670",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261202-0",
+    "timestamp": "2026-12-02T16:33:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2677",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b1-20261202-0",
+    "timestamp": "2026-12-02T16:24:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1949",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b1-20261202-1",
+    "timestamp": "2026-12-02T16:25:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3399",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b2-20261202-0",
+    "timestamp": "2026-12-02T11:26:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b2",
+    "developer_name": "Marcus Chen",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3986",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b2-20261202-1",
+    "timestamp": "2026-12-02T11:40:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b2",
+    "developer_name": "Marcus Chen",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3657",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b3-20261202-0",
+    "timestamp": "2026-12-02T16:43:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3517",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b3-20261202-1",
+    "timestamp": "2026-12-02T16:30:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3311",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b4-20261202-0",
+    "timestamp": "2026-12-02T16:32:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2668",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b4-20261202-1",
+    "timestamp": "2026-12-02T11:38:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3121",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c1-20261202-0",
+    "timestamp": "2026-12-02T11:24:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c1",
+    "developer_name": "Aria Montgomery",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2448",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c2-20261202-0",
+    "timestamp": "2026-12-02T11:20:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c2",
+    "developer_name": "Julian Brooks",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1573",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c2-20261202-1",
+    "timestamp": "2026-12-02T16:50:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c2",
+    "developer_name": "Julian Brooks",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2596",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c3-20261202-0",
+    "timestamp": "2026-12-02T16:23:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c3",
+    "developer_name": "Zara Al-Mansoor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3270",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c4-20261202-0",
+    "timestamp": "2026-12-02T11:42:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c4",
+    "developer_name": "Theo Alvarez",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3895",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a1-20261203-0",
+    "timestamp": "2026-12-03T16:27:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3421",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a1-20261203-1",
+    "timestamp": "2026-12-03T16:37:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3558",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a1-20261203-2",
+    "timestamp": "2026-12-03T16:36:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2002",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a2-20261203-0",
+    "timestamp": "2026-12-03T16:36:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a2",
+    "developer_name": "Liam O'Connor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2894",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261203-0",
+    "timestamp": "2026-12-03T16:39:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2635",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-a3-20261203",
+    "timestamp": "2026-12-03T15:39:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4619",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261203-0",
+    "timestamp": "2026-12-03T16:15:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1665",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261203-1",
+    "timestamp": "2026-12-03T11:49:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3659",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-a4-20261203",
+    "timestamp": "2026-12-03T15:25:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4087",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b1-20261203-0",
+    "timestamp": "2026-12-03T16:37:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2053",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b1-20261203-1",
+    "timestamp": "2026-12-03T16:28:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1963",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b2-20261203-0",
+    "timestamp": "2026-12-03T11:32:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b2",
+    "developer_name": "Marcus Chen",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3334",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b2-20261203",
+    "timestamp": "2026-12-03T10:41:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b2",
+    "developer_name": "Marcus Chen",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4943",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b3-20261203-0",
+    "timestamp": "2026-12-03T16:19:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3016",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b3-20261203-1",
+    "timestamp": "2026-12-03T11:17:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1718",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b3-20261203",
+    "timestamp": "2026-12-03T15:46:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4760",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b4-20261203-0",
+    "timestamp": "2026-12-03T16:18:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2527",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b4-20261203",
+    "timestamp": "2026-12-03T10:25:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4795",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c1-20261203-0",
+    "timestamp": "2026-12-03T11:29:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c1",
+    "developer_name": "Aria Montgomery",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2233",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c2-20261203-0",
+    "timestamp": "2026-12-03T11:17:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c2",
+    "developer_name": "Julian Brooks",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1653",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c3-20261203-0",
+    "timestamp": "2026-12-03T16:36:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c3",
+    "developer_name": "Zara Al-Mansoor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3933",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c4-20261203-0",
+    "timestamp": "2026-12-03T16:31:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c4",
+    "developer_name": "Theo Alvarez",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3555",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c4-20261203-1",
+    "timestamp": "2026-12-03T11:33:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c4",
+    "developer_name": "Theo Alvarez",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3305",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a1-20261204-0",
+    "timestamp": "2026-12-04T16:43:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2640",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a1-20261204-1",
+    "timestamp": "2026-12-04T16:17:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3971",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a2-20261204-0",
+    "timestamp": "2026-12-04T11:45:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a2",
+    "developer_name": "Liam O'Connor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3327",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a2-20261204-1",
+    "timestamp": "2026-12-04T11:20:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a2",
+    "developer_name": "Liam O'Connor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2435",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261204-0",
+    "timestamp": "2026-12-04T16:31:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3027",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261204-1",
+    "timestamp": "2026-12-04T16:12:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2878",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-a3-20261204",
+    "timestamp": "2026-12-04T15:44:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4799",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261204-0",
+    "timestamp": "2026-12-04T11:16:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2904",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261204-1",
+    "timestamp": "2026-12-04T11:15:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1510",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b1-20261204-0",
+    "timestamp": "2026-12-04T11:46:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3794",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b1-20261204",
+    "timestamp": "2026-12-04T15:18:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4562",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b2-20261204-0",
+    "timestamp": "2026-12-04T11:37:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b2",
+    "developer_name": "Marcus Chen",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2886",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b2-20261204",
+    "timestamp": "2026-12-04T15:41:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b2",
+    "developer_name": "Marcus Chen",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4537",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b3-20261204-0",
+    "timestamp": "2026-12-04T16:41:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1565",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b3-20261204-1",
+    "timestamp": "2026-12-04T11:22:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2392",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b3-20261204",
+    "timestamp": "2026-12-04T15:26:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4211",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b4-20261204-0",
+    "timestamp": "2026-12-04T11:40:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3712",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b4-20261204-1",
+    "timestamp": "2026-12-04T11:21:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3349",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b4-20261204",
+    "timestamp": "2026-12-04T10:34:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4920",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c1-20261204-0",
+    "timestamp": "2026-12-04T11:23:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c1",
+    "developer_name": "Aria Montgomery",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2106",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c2-20261204-0",
+    "timestamp": "2026-12-04T11:47:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c2",
+    "developer_name": "Julian Brooks",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3599",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c2-20261204-1",
+    "timestamp": "2026-12-04T16:36:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c2",
+    "developer_name": "Julian Brooks",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2239",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c3-20261204-0",
+    "timestamp": "2026-12-04T16:25:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c3",
+    "developer_name": "Zara Al-Mansoor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1444",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c3-20261204-1",
+    "timestamp": "2026-12-04T11:44:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c3",
+    "developer_name": "Zara Al-Mansoor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1372",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c4-20261204-0",
+    "timestamp": "2026-12-04T11:32:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c4",
+    "developer_name": "Theo Alvarez",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3222",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a1-20261207-0",
+    "timestamp": "2026-12-07T16:45:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1430",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a2-20261207-0",
+    "timestamp": "2026-12-07T11:16:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a2",
+    "developer_name": "Liam O'Connor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2974",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a2-20261207-1",
+    "timestamp": "2026-12-07T16:46:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a2",
+    "developer_name": "Liam O'Connor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1918",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261207-0",
+    "timestamp": "2026-12-07T11:41:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2616",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261207-1",
+    "timestamp": "2026-12-07T16:30:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3931",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261207-2",
+    "timestamp": "2026-12-07T16:22:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2098",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261207-0",
+    "timestamp": "2026-12-07T11:26:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3197",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261207-1",
+    "timestamp": "2026-12-07T11:25:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2884",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b1-20261207-0",
+    "timestamp": "2026-12-07T11:47:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1831",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b1-20261207-1",
+    "timestamp": "2026-12-07T11:31:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3592",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b1-20261207",
+    "timestamp": "2026-12-07T10:34:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4085",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b2-20261207-0",
+    "timestamp": "2026-12-07T16:20:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b2",
+    "developer_name": "Marcus Chen",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2267",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b2-20261207",
+    "timestamp": "2026-12-07T15:40:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b2",
+    "developer_name": "Marcus Chen",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4247",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b3-20261207-0",
+    "timestamp": "2026-12-07T16:22:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3001",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b3-20261207",
+    "timestamp": "2026-12-07T15:32:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4598",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b4-20261207-0",
+    "timestamp": "2026-12-07T11:49:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3773",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b4-20261207-1",
+    "timestamp": "2026-12-07T16:39:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2324",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c1-20261207-0",
+    "timestamp": "2026-12-07T16:46:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c1",
+    "developer_name": "Aria Montgomery",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1564",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c1-20261207-1",
+    "timestamp": "2026-12-07T11:11:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c1",
+    "developer_name": "Aria Montgomery",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3911",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c2-20261207-0",
+    "timestamp": "2026-12-07T16:48:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c2",
+    "developer_name": "Julian Brooks",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1251",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c2-20261207-1",
+    "timestamp": "2026-12-07T16:16:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c2",
+    "developer_name": "Julian Brooks",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1609",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c3-20261207-0",
+    "timestamp": "2026-12-07T16:19:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c3",
+    "developer_name": "Zara Al-Mansoor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2227",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c3-20261207-1",
+    "timestamp": "2026-12-07T11:41:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c3",
+    "developer_name": "Zara Al-Mansoor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3629",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c4-20261207-0",
+    "timestamp": "2026-12-07T11:42:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c4",
+    "developer_name": "Theo Alvarez",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2431",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c4-20261207-1",
+    "timestamp": "2026-12-07T16:11:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c4",
+    "developer_name": "Theo Alvarez",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1766",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a1-20261208-0",
+    "timestamp": "2026-12-08T16:23:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2798",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a1-20261208-1",
+    "timestamp": "2026-12-08T16:30:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2485",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a1-20261208-2",
+    "timestamp": "2026-12-08T16:24:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1675",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-a1-20261208",
+    "timestamp": "2026-12-08T15:22:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4887",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a2-20261208-0",
+    "timestamp": "2026-12-08T11:40:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a2",
+    "developer_name": "Liam O'Connor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1885",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a2-20261208-1",
+    "timestamp": "2026-12-08T16:21:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a2",
+    "developer_name": "Liam O'Connor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3960",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a2-20261208-2",
+    "timestamp": "2026-12-08T16:18:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a2",
+    "developer_name": "Liam O'Connor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1868",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261208-0",
+    "timestamp": "2026-12-08T11:36:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3998",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261208-0",
+    "timestamp": "2026-12-08T16:42:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1250",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-a4-20261208",
+    "timestamp": "2026-12-08T15:16:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4950",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b1-20261208-0",
+    "timestamp": "2026-12-08T16:24:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2470",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b1-20261208",
+    "timestamp": "2026-12-08T15:40:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4020",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b2-20261208-0",
+    "timestamp": "2026-12-08T16:34:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b2",
+    "developer_name": "Marcus Chen",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2319",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b2-20261208-1",
+    "timestamp": "2026-12-08T16:44:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b2",
+    "developer_name": "Marcus Chen",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2738",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b3-20261208-0",
+    "timestamp": "2026-12-08T16:49:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1404",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b3-20261208-1",
+    "timestamp": "2026-12-08T11:12:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1788",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b4-20261208-0",
+    "timestamp": "2026-12-08T16:18:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1844",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b4-20261208",
+    "timestamp": "2026-12-08T15:35:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4587",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c1-20261208-0",
+    "timestamp": "2026-12-08T16:37:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c1",
+    "developer_name": "Aria Montgomery",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1450",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c1-20261208-1",
+    "timestamp": "2026-12-08T11:42:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c1",
+    "developer_name": "Aria Montgomery",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3022",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c2-20261208-0",
+    "timestamp": "2026-12-08T11:50:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c2",
+    "developer_name": "Julian Brooks",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1751",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c2-20261208-1",
+    "timestamp": "2026-12-08T16:37:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c2",
+    "developer_name": "Julian Brooks",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3974",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c3-20261208-0",
+    "timestamp": "2026-12-08T11:17:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c3",
+    "developer_name": "Zara Al-Mansoor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2665",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c4-20261208-0",
+    "timestamp": "2026-12-08T11:21:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c4",
+    "developer_name": "Theo Alvarez",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1402",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c4-20261208-1",
+    "timestamp": "2026-12-08T16:10:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c4",
+    "developer_name": "Theo Alvarez",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1886",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a1-20261209-0",
+    "timestamp": "2026-12-09T16:47:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3620",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a2-20261209-0",
+    "timestamp": "2026-12-09T16:14:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a2",
+    "developer_name": "Liam O'Connor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1245",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261209-0",
+    "timestamp": "2026-12-09T11:48:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3049",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261209-0",
+    "timestamp": "2026-12-09T11:44:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1434",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261209-1",
+    "timestamp": "2026-12-09T16:38:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3086",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b1-20261209-0",
+    "timestamp": "2026-12-09T16:19:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3729",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b1-20261209-1",
+    "timestamp": "2026-12-09T11:20:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1535",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b2-20261209-0",
+    "timestamp": "2026-12-09T16:13:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b2",
+    "developer_name": "Marcus Chen",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2572",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b2-20261209-1",
+    "timestamp": "2026-12-09T11:40:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b2",
+    "developer_name": "Marcus Chen",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2247",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b3-20261209-0",
+    "timestamp": "2026-12-09T11:18:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2908",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b3-20261209",
+    "timestamp": "2026-12-09T10:15:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4246",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b4-20261209-0",
+    "timestamp": "2026-12-09T11:21:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3197",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b4-20261209",
+    "timestamp": "2026-12-09T10:43:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4278",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c1-20261209-0",
+    "timestamp": "2026-12-09T11:18:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c1",
+    "developer_name": "Aria Montgomery",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3271",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c1-20261209-1",
+    "timestamp": "2026-12-09T11:50:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c1",
+    "developer_name": "Aria Montgomery",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2791",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c2-20261209-0",
+    "timestamp": "2026-12-09T16:16:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c2",
+    "developer_name": "Julian Brooks",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3502",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c3-20261209-0",
+    "timestamp": "2026-12-09T16:16:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c3",
+    "developer_name": "Zara Al-Mansoor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2817",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-c3-20261209",
+    "timestamp": "2026-12-09T10:40:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c3",
+    "developer_name": "Zara Al-Mansoor",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4889",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c4-20261209-0",
+    "timestamp": "2026-12-09T16:33:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c4",
+    "developer_name": "Theo Alvarez",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3420",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c4-20261209-1",
+    "timestamp": "2026-12-09T11:38:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c4",
+    "developer_name": "Theo Alvarez",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3136",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a1-20261210-0",
+    "timestamp": "2026-12-10T16:24:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3505",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a2-20261210-0",
+    "timestamp": "2026-12-10T11:46:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a2",
+    "developer_name": "Liam O'Connor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3354",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a2-20261210-1",
+    "timestamp": "2026-12-10T16:43:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a2",
+    "developer_name": "Liam O'Connor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1683",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261210-0",
+    "timestamp": "2026-12-10T16:37:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1748",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261210-1",
+    "timestamp": "2026-12-10T16:37:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3238",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261210-0",
+    "timestamp": "2026-12-10T11:15:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2298",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b1-20261210-0",
+    "timestamp": "2026-12-10T11:49:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3910",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b1-20261210",
+    "timestamp": "2026-12-10T10:41:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4578",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b2-20261210-0",
+    "timestamp": "2026-12-10T16:27:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b2",
+    "developer_name": "Marcus Chen",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2762",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b3-20261210-0",
+    "timestamp": "2026-12-10T11:27:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2964",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b3-20261210",
+    "timestamp": "2026-12-10T15:20:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4507",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b4-20261210-0",
+    "timestamp": "2026-12-10T11:48:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2197",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b4-20261210-1",
+    "timestamp": "2026-12-10T16:23:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3343",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-b4-20261210",
+    "timestamp": "2026-12-10T10:28:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4318",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c1-20261210-0",
+    "timestamp": "2026-12-10T16:23:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c1",
+    "developer_name": "Aria Montgomery",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3734",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c2-20261210-0",
+    "timestamp": "2026-12-10T16:33:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c2",
+    "developer_name": "Julian Brooks",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1299",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c3-20261210-0",
+    "timestamp": "2026-12-10T11:42:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c3",
+    "developer_name": "Zara Al-Mansoor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3184",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c3-20261210-1",
+    "timestamp": "2026-12-10T16:23:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c3",
+    "developer_name": "Zara Al-Mansoor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2416",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c4-20261210-0",
+    "timestamp": "2026-12-10T16:45:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c4",
+    "developer_name": "Theo Alvarez",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2289",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c4-20261210-1",
+    "timestamp": "2026-12-10T11:16:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c4",
+    "developer_name": "Theo Alvarez",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3596",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a1-20261211-0",
+    "timestamp": "2026-12-11T16:31:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a1",
+    "developer_name": "Maya Lin",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2133",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a2-20261211-0",
+    "timestamp": "2026-12-11T16:43:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a2",
+    "developer_name": "Liam O'Connor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3416",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-a2-20261211",
+    "timestamp": "2026-12-11T15:13:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a2",
+    "developer_name": "Liam O'Connor",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4658",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261211-0",
+    "timestamp": "2026-12-11T16:39:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2198",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261211-1",
+    "timestamp": "2026-12-11T16:39:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3927",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a3-20261211-2",
+    "timestamp": "2026-12-11T16:22:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a3",
+    "developer_name": "Priya Nair",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1284",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261211-0",
+    "timestamp": "2026-12-11T11:30:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2380",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261211-1",
+    "timestamp": "2026-12-11T11:43:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3097",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-a4-20261211-2",
+    "timestamp": "2026-12-11T16:23:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2353",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-esc-dev-a4-20261211",
+    "timestamp": "2026-12-11T15:44:00+00:00",
+    "team_id": "team-alpha",
+    "team_name": "Team A \u00b7 Core Platform",
+    "developer_id": "dev-a4",
+    "developer_name": "Noah Vance",
+    "source": "jira",
+    "event_type": "priority_escalation",
+    "category": "interruption_jira",
+    "severity": "high",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-TRIAGE",
+    "summary": "P1 Bug reassigned mid-sprint: ENG-4239",
+    "lines_changed": 0,
+    "metadata": {
+      "trigger_source": "jira_escalation"
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b1-20261211-0",
+    "timestamp": "2026-12-11T16:25:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3719",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b1-20261211-1",
+    "timestamp": "2026-12-11T11:42:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b1",
+    "developer_name": "Elena Rostova",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2903",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b2-20261211-0",
+    "timestamp": "2026-12-11T16:48:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b2",
+    "developer_name": "Marcus Chen",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3211",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b3-20261211-0",
+    "timestamp": "2026-12-11T11:26:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3923",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b3-20261211-1",
+    "timestamp": "2026-12-11T11:33:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b3",
+    "developer_name": "Sofia Patel",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1995",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-b4-20261211-0",
+    "timestamp": "2026-12-11T11:23:00+00:00",
+    "team_id": "team-beta",
+    "team_name": "Team B \u00b7 AI & Data Infra",
+    "developer_id": "dev-b4",
+    "developer_name": "David Kim",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2860",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c1-20261211-0",
+    "timestamp": "2026-12-11T16:18:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c1",
+    "developer_name": "Aria Montgomery",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3791",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c2-20261211-0",
+    "timestamp": "2026-12-11T11:29:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c2",
+    "developer_name": "Julian Brooks",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2789",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 3
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c2-20261211-1",
+    "timestamp": "2026-12-11T11:26:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c2",
+    "developer_name": "Julian Brooks",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-2430",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c3-20261211-0",
+    "timestamp": "2026-12-11T16:50:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c3",
+    "developer_name": "Zara Al-Mansoor",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-1576",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 5
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c4-20261211-0",
+    "timestamp": "2026-12-11T11:29:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c4",
+    "developer_name": "Theo Alvarez",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3084",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 2
+    }
+  },
+  {
+    "event_id": "jira-close-dev-c4-20261211-1",
+    "timestamp": "2026-12-11T11:24:00+00:00",
+    "team_id": "team-gamma",
+    "team_name": "Team C \u00b7 Product Experience",
+    "developer_id": "dev-c4",
+    "developer_name": "Theo Alvarez",
+    "source": "jira",
+    "event_type": "ticket_closed",
+    "category": "output_ticket",
+    "severity": "none",
+    "duration_mins": 0.0,
+    "is_automated": false,
+    "channel_or_repo": "ENG-BOARD",
+    "summary": "Resolved ENG-3320",
+    "lines_changed": 0,
+    "metadata": {
+      "story_points": 1
+    }
+  }
+]

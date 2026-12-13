@@ -1,0 +1,161 @@
+[
+  {
+    "run_id": "cognistream-20261213T144625Z-48644d",
+    "dag_id": "cognistream_daily_cognitive_flow_etl",
+    "trigger": "pytest",
+    "backend": "local",
+    "lookback_days": 14,
+    "status": "success",
+    "duration_ms": 202.4,
+    "extracted_counts": {
+      "github": 535,
+      "slack": 407,
+      "jira": 234,
+      "ide": 8717
+    },
+    "tasks": [
+      {
+        "task_id": "extract_github_events",
+        "status": "success",
+        "duration_ms": 4.1
+      },
+      {
+        "task_id": "extract_slack_events",
+        "status": "success",
+        "duration_ms": 3.3
+      },
+      {
+        "task_id": "extract_jira_events",
+        "status": "success",
+        "duration_ms": 1.7
+      },
+      {
+        "task_id": "extract_ide_activity",
+        "status": "success",
+        "duration_ms": 57.1
+      },
+      {
+        "task_id": "polars_clean_and_normalize",
+        "status": "success",
+        "duration_ms": 58.4
+      },
+      {
+        "task_id": "polars_flow_state_engine",
+        "status": "success",
+        "duration_ms": 25.3
+      }
+    ],
+    "completed_at": "2026-12-13T14:46:25.751685+00:00",
+    "tables": {
+      "raw_events": 9893,
+      "flow_blocks": 582,
+      "interruption_events": 345
+    }
+  },
+  {
+    "run_id": "cognistream-20261213T144144Z-595b9a",
+    "dag_id": "cognistream_daily_cognitive_flow_etl",
+    "trigger": "cli",
+    "backend": "local",
+    "lookback_days": 14,
+    "status": "success",
+    "duration_ms": 2096.6,
+    "extracted_counts": {
+      "github": 535,
+      "slack": 407,
+      "jira": 234,
+      "ide": 8717
+    },
+    "tasks": [
+      {
+        "task_id": "extract_github_events",
+        "status": "success",
+        "duration_ms": 29.2
+      },
+      {
+        "task_id": "extract_slack_events",
+        "status": "success",
+        "duration_ms": 10.4
+      },
+      {
+        "task_id": "extract_jira_events",
+        "status": "success",
+        "duration_ms": 2.1
+      },
+      {
+        "task_id": "extract_ide_activity",
+        "status": "success",
+        "duration_ms": 146.9
+      },
+      {
+        "task_id": "polars_clean_and_normalize",
+        "status": "success",
+        "duration_ms": 1023.6
+      },
+      {
+        "task_id": "polars_flow_state_engine",
+        "status": "success",
+        "duration_ms": 236.7
+      }
+    ],
+    "completed_at": "2026-12-13T14:41:47.126506+00:00",
+    "tables": {
+      "raw_events": 9893,
+      "flow_blocks": 582,
+      "interruption_events": 345
+    }
+  },
+  {
+    "run_id": "cognistream-20261213T144053Z-d6931d",
+    "dag_id": "cognistream_daily_cognitive_flow_etl",
+    "trigger": "cli",
+    "backend": "local",
+    "lookback_days": 14,
+    "status": "success",
+    "duration_ms": 345.6,
+    "extracted_counts": {
+      "github": 535,
+      "slack": 334,
+      "jira": 242,
+      "ide": 8717
+    },
+    "tasks": [
+      {
+        "task_id": "extract_github_events",
+        "status": "success",
+        "duration_ms": 4.3
+      },
+      {
+        "task_id": "extract_slack_events",
+        "status": "success",
+        "duration_ms": 5.5
+      },
+      {
+        "task_id": "extract_jira_events",
+        "status": "success",
+        "duration_ms": 1.8
+      },
+      {
+        "task_id": "extract_ide_activity",
+        "status": "success",
+        "duration_ms": 70.1
+      },
+      {
+        "task_id": "polars_clean_and_normalize",
+        "status": "success",
+        "duration_ms": 124.5
+      },
+      {
+        "task_id": "polars_flow_state_engine",
+        "status": "success",
+        "duration_ms": 85.8
+      }
+    ],
+    "completed_at": "2026-12-13T14:40:54.378547+00:00",
+    "tables": {
+      "raw_events": 9828,
+      "flow_blocks": 516,
+      "interruption_events": 276
+    }
+  }
+]
