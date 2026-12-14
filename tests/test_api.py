@@ -61,3 +61,19 @@ def test_policy_simulator_endpoint():
     data = resp.json()
     assert data["delta"]["deep_flow_hours_gained"] > 0
     assert data["delta"]["tax_hours_saved"] > 0
+
+def test_policy_simulator_rejects_blank_team_id():
+    resp = client.post(
+        "/api/v1/simulator/policy",
+        json={"team_id": "   "},
+    )
+    assert resp.status_code == 422
+
+
+def test_pipeline_rejects_blank_trigger():
+    resp = client.post(
+        "/api/v1/pipeline/run",
+        json={"lookback_days": 14, "trigger": "   "},
+    )
+    assert resp.status_code == 422
+
