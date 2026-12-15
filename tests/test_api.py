@@ -77,3 +77,22 @@ def test_pipeline_rejects_blank_trigger():
     )
     assert resp.status_code == 422
 
+def test_output_vs_flow_endpoint():
+    resp = client.get("/api/v1/output-vs-flow?days=14")
+
+    assert resp.status_code == 200
+    data = resp.json()
+
+    assert data["days"] == 14
+    assert len(data["teams"]) == 3
+
+    for team in data["teams"]:
+        assert "commits" in team
+        assert "loc_changed" in team
+        assert "deep_flow_hours" in team
+        assert "deep_flow_pct" in team
+        assert "commits_per_flow_hour" in team
+        assert "loc_per_flow_hour" in team
+        assert team["commits"] >= 0
+        assert team["deep_flow_hours"] >= 0
+

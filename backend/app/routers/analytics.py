@@ -50,4 +50,4 @@ def get_developers(
 
 @router.get("/output-vs-flow")
 def get_output_vs_flow(days: int = Query(default=14, ge=1, le=60)):
-    return repo.get_team_comparison(days=days)
+    return repo.get_output_vs_flow(days=days)

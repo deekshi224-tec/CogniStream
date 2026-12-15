@@ -233,6 +233,79 @@ class CogniStreamRepository:
 
         return {"days": days, "teams": rows}
 
+    def get_output_vs_flow(self, days: int = 14) -> dict[str, Any]:
+        """Compare engineering output with uninterrupted deep-flow time."""
+        events_df, flow_df, _ = self._filter_scope(
+            *self._load_tables(),
+            team_id="all",
+            days=days,
+        )
+
+        rows: list[dict[str, Any]] = []
+
+        for team_id, team_name in TEAMS.items():
+            team_events = events_df.filter(pl.col("team_id") == team_id)
+            team_flow = flow_df.filter(pl.col("team_id") == team_id)
+
+            commits_df = team_events.filter(
+                pl.col("event_type") == "commit"
+            )
+
+            commits = commits_df.height
+            loc_changed = int(commits_df["lines_changed"].sum() or 0)
+
+            total_flow_mins = (
+                float(team_flow["duration_mins"].sum())
+                if not team_flow.is_empty()
+                else 0.0
+            )
+
+            deep_flow_mins = (
+                float(
+                    team_flow.filter(pl.col("is_deep_flow") == 1)[
+                        "duration_mins"
+                    ].sum()
+                )
+                if not team_flow.is_empty()
+                else 0.0
+            )
+
+            deep_flow_hours = deep_flow_mins / 60.0
+
+            rows.append(
+                {
+                    "team_id": team_id,
+                    "team_name": team_name,
+                    "commits": commits,
+                    "loc_changed": loc_changed,
+                    "ide_hours": round(total_flow_mins / 60.0, 1),
+                    "deep_flow_hours": round(deep_flow_hours, 1),
+                    "deep_flow_pct": round(
+                        deep_flow_mins / total_flow_mins * 100.0
+                        if total_flow_mins > 0
+                        else 0.0,
+                        1,
+                    ),
+                    "commits_per_flow_hour": round(
+                        commits / deep_flow_hours
+                        if deep_flow_hours > 0
+                        else 0.0,
+                        2,
+                    ),
+                    "loc_per_flow_hour": round(
+                        loc_changed / deep_flow_hours
+                        if deep_flow_hours > 0
+                        else 0.0,
+                        2,
+                    ),
+                    "tickets_closed": team_events.filter(
+                        pl.col("event_type") == "ticket_closed"
+                    ).height,
+                }
+            )
+
+        return {"days": days, "teams": rows}
+
     def get_context_switching(self, team_id: str = "all", days: int = 14) -> dict[str, Any]:
         _, flow_df, int_df = self._filter_scope(*self._load_tables(), team_id=team_id, days=days)
 
