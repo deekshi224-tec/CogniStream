@@ -387,6 +387,37 @@ class CogniStreamRepository:
             "recent_interruptions": recent_events,
         }
 
+    def get_productivity_trends(self, team_id: str = "all", days: int = 14) -> dict[str, Any]:
+        """Return daily engineering productivity and cognitive flow trends."""
+        events_df, flow_df, int_df = self._filter_scope(*self._load_tables(), team_id=team_id, days=days)
+        daily = {}
+        def get_day(date_value):
+            date_key = date_value.isoformat()
+            if date_key not in daily:
+                daily[date_key] = {"date": date_key, "commits": 0, "tickets_closed": 0, "ide_hours": 0.0, "deep_flow_hours": 0.0, "context_tax_hours": 0.0, "interruptions": 0, "avg_cognitive_load": 0.0, "deep_flow_pct": 0.0}
+            return daily[date_key]
+        if not events_df.is_empty():
+            grouped = events_df.group_by("event_date").agg((pl.col("event_type") == "commit").sum().alias("commits"), (pl.col("event_type") == "ticket_closed").sum().alias("tickets_closed"))
+            for row in grouped.iter_rows(named=True):
+                item = get_day(row["event_date"])
+                item["commits"] = int(row["commits"])
+                item["tickets_closed"] = int(row["tickets_closed"])
+        if not flow_df.is_empty():
+            grouped = flow_df.group_by("block_date").agg(pl.col("duration_mins").sum().alias("ide_mins"), pl.when(pl.col("is_deep_flow") == 1).then(pl.col("duration_mins")).otherwise(0.0).sum().alias("deep_mins"), pl.col("recovery_tax_mins").sum().alias("tax_mins"), pl.col("cognitive_load_score").mean().alias("cognitive_load"))
+            for row in grouped.iter_rows(named=True):
+                item = get_day(row["block_date"])
+                item["ide_hours"] = round(row["ide_mins"] / 60.0, 2)
+                item["deep_flow_hours"] = round(row["deep_mins"] / 60.0, 2)
+                item["context_tax_hours"] = round(row["tax_mins"] / 60.0, 2)
+                item["avg_cognitive_load"] = round(row["cognitive_load"] or 0.0, 1)
+                item["deep_flow_pct"] = round(row["deep_mins"] / row["ide_mins"] * 100.0 if row["ide_mins"] > 0 else 0.0, 1)
+        if not int_df.is_empty():
+            grouped = int_df.group_by("event_date").len().rename({"len": "interruptions"})
+            for row in grouped.iter_rows(named=True):
+                get_day(row["event_date"])["interruptions"] = int(row["interruptions"])
+        trends = sorted(daily.values(), key=lambda item: item["date"])
+        return {"team_id": team_id, "days": days, "total_days": len(trends), "daily_trends": trends}
+
     def get_flow_blocks(
         self,
         team_id: str = "all",

@@ -51,3 +51,12 @@ def get_developers(
 @router.get("/output-vs-flow")
 def get_output_vs_flow(days: int = Query(default=14, ge=1, le=60)):
     return repo.get_output_vs_flow(days=days)
+@router.get("/productivity-trends")
+def get_productivity_trends(
+    team_id: str = Query(default="all"),
+    days: int = Query(default=14, ge=1, le=60),
+):
+    return repo.get_productivity_trends(
+        team_id=team_id,
+        days=days,
+    )

@@ -95,4 +95,29 @@ def test_output_vs_flow_endpoint():
         assert "loc_per_flow_hour" in team
         assert team["commits"] >= 0
         assert team["deep_flow_hours"] >= 0
+def test_productivity_trends_endpoint():
+    response = client.get(
+        "/api/v1/productivity-trends?days=14"
+    )
 
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["team_id"] == "all"
+    assert data["days"] == 14
+    assert "daily_trends" in data
+
+    for item in data["daily_trends"]:
+        assert "commits" in item
+        assert "deep_flow_hours" in item
+        assert "interruptions" in item
+        assert "avg_cognitive_load" in item
+
+
+def test_productivity_trends_rejects_invalid_days():
+    response = client.get(
+        "/api/v1/productivity-trends?days=100"
+    )
+
+    assert response.status_code == 422
