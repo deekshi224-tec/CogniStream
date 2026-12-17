@@ -1,0 +1,214 @@
+Metadata-Version: 2.4
+Name: cognistream
+Version: 0.1.0
+Summary: Developer Flow-State & Cognitive Load Analytics
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: polars>=1.0.0
+Requires-Dist: httpx>=0.27.0
+Requires-Dist: pydantic>=2.7.0
+Requires-Dist: pydantic-settings>=2.3.0
+Requires-Dist: python-dotenv>=1.0.0
+Requires-Dist: structlog>=24.1.0
+Requires-Dist: apscheduler>=3.10.0
+Requires-Dist: sqlite-utils>=3.37.0
+Requires-Dist: tqdm>=4.66.0
+Requires-Dist: pyyaml>=6.0.1
+Provides-Extra: dev
+Requires-Dist: pytest>=8.2.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.23.0; extra == "dev"
+Requires-Dist: ruff>=0.4.0; extra == "dev"
+Requires-Dist: mypy>=1.10.0; extra == "dev"
+
+# CogniStream: Developer Flow-State & Cognitive Load Analytics
+
+> Engineering productivity measured by flow state, not output metrics.
+
+## Overview
+
+CogniStream analyzes developer friction by correlating IDE activity, Slack interruptions, and GitHub events to identify "Context-Switching Tax" — the hidden productivity cost of poorly timed notifications.
+
+### Key Insight
+> **Team A loses 40% of peak cognitive flow state due to CI/CD Slack alerts interrupting IDE sessions.**
+
+## Architecture
+
+```
+┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│   GitHub    │     │   Slack     │     │   IDE       │
+│   Events    │     │   Messages  │     │   Activity  │
+│  (Mock API) │     │  (Mock API) │     │  (Mock API) │
+└──────┬──────┘     └──────┬──────┘     └──────┬──────┘
+       │                   │                   │
+       └───────────────────┼───────────────────┘
+                           ▼
+              ┌────────────────────────┐
+              │  Airflow Orchestration │
+              │  (Daily Extraction)    │
+              └───────────┬────────────┘
+                          ▼
+              ┌────────────────────────┐
+              │   SQLite / ClickHouse  │
+              │   (Event Store)        │
+              └───────────┬────────────┘
+                          ▼
+              ┌────────────────────────┐
+              │  Polars Processing     │
+              │  • Flow Block Detection│
+              │  • Interruption Analysis│
+              │  • Context-Switch Tax  │
+              └───────────┬────────────┘
+                          ▼
+              ┌────────────────────────┐
+              │   FastAPI + React      │
+              │   (Dashboard - Week 4) │
+              └────────────────────────┘
+```
+
+## Quick Start
+
+### Prerequisites
+- Python 3.11+
+- `uv` (recommended) or `pip`
+
+### Installation
+
+```bash
+# Using uv (fast)
+uv pip install -e ".[dev]"
+
+# Or using pip
+pip install -e ".[dev]"
+```
+
+### Run Full Stack (Development)
+
+```bash
+# Terminal 1: Start mock APIs + scheduler
+python main.py all
+
+# Terminal 2: Run one-time extraction (optional)
+python main.py extract
+
+# Terminal 3: Run flow state analysis
+python main.py process --days 3
+```
+
+### Individual Commands
+
+```bash
+# Initialize database
+python main.py init
+
+# Start mock APIs only
+python main.py mock-apis
+
+# Run extraction once
+python main.py extract
+
+# Run flow analysis for last 3 days
+python main.py process --days 3
+
+# Run scheduler (cron-like)
+python main.py scheduler
+```
+
+## Project Structure
+
+```
+cognistream/
+├── config/                 # Configuration (YAML + Pydantic Settings)
+│   ├── settings.yaml       # Main config file
+│   └── settings.py         # Settings loader
+├── mock_apis/              # Mock API servers (Week 1)
+│   ├── github_mock.py      # GitHub Events API
+│   ├── slack_mock.py       # Slack Conversations API
+│   └── ide_mock.py         # VSCode Activity Watch API
+├── extractors/             # Data extraction (Week 1)
+│   ├── github_extractor.py
+│   ├── slack_extractor.py
+│   └── ide_extractor.py
+├── storage/                # Database layer (Week 1-2)
+│   └── database.py         # SQLite with ClickHouse-compatible schema
+├── dags/                   # Airflow DAGs (Week 1)
+│   └── extract_events.py   # Daily extraction DAG
+├── processing/             # Analytics engine (Week 3)
+│   └── flow_state.py       # Flow blocks + interruption detection
+├── scheduler.py            # Local scheduler (APScheduler)
+├── main.py                 # CLI entry point
+├── pyproject.toml          # Project config
+└── README.md
+```
+
+## Mock APIs
+
+| Service | Port | Endpoints |
+|---------|------|-----------|
+| GitHub | 8001 | `/api/events`, `/api/repos` |
+| Slack | 8002 | `/api/messages`, `/api/channels`, `/api/users` |
+| IDE | 8003 | `/api/activity`, `/api/sessions` |
+
+All mock APIs generate realistic, time-aware data simulating:
+- Work hours vs off-hours activity patterns
+- Flow states (90+ min coding sessions)
+- Bot interruptions (CI/CD, deploys, alerts, Jira)
+- Human messages and thread replies
+
+## Configuration
+
+Edit `config/settings.yaml` to customize:
+- API endpoints and authentication
+- Extraction schedule and lookback window
+- Database connection (SQLite for dev, ClickHouse for prod)
+- Airflow DAG settings
+- Logging
+
+## Week 1 Deliverables ✅
+
+- [x] Mock GitHub, Slack, IDE APIs with realistic data
+- [x] Python extraction scripts with Polars DataFrames
+- [x] Airflow DAG for daily orchestration
+- [x] SQLite storage with optimized indexes
+- [x] Local scheduler (APScheduler) for dev without Airflow
+- [x] Incremental extraction with cursor tracking
+
+## Week 2 Plan
+
+- [ ] ClickHouse deployment
+- [ ] Polars ETL: JSON → Columnar tables
+- [ ] Materialized views for common queries
+- [ ] Base metrics dashboard cards
+
+## Week 3 Plan
+
+- [ ] Flow block detection (≥90 min, ≥60% coding)
+- [ ] Interruption classification (bot vs human, type)
+- [ ] Context-switching tax calculation
+- [ ] Team-level aggregation
+
+## Week 4 Plan
+
+- [ ] FastAPI backend for aggregated data
+- [ ] React + Tremor.js dashboard
+- [ ] Context-switching visualizations
+- [ ] Real-time updates
+
+## Development
+
+```bash
+# Run tests
+pytest
+
+# Lint
+ruff check .
+
+# Type check
+mypy .
+
+# Format
+ruff format .
+```
+
+## License
+
+MIT
