@@ -121,3 +121,32 @@ def test_productivity_trends_rejects_invalid_days():
     )
 
     assert response.status_code == 422
+def test_developer_comparison_endpoint():
+    response = client.get(
+        "/api/v1/developer-comparison?team_id=all&days=14"
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+
+    assert data["team_id"] == "all"
+    assert data["days"] == 14
+    assert len(data["developers"]) == 12
+    assert len(data["team_summaries"]) == 3
+
+    for developer in data["developers"]:
+        assert "deep_flow_hours" in developer
+        assert "commits" in developer
+        assert "interruptions" in developer
+
+    assert "commits" in data["metric_leaders"]
+    assert "deep_flow_hours" in data["metric_leaders"]
+    assert "interruptions" in data["metric_leaders"]
+
+
+def test_developer_comparison_rejects_invalid_days():
+    response = client.get(
+        "/api/v1/developer-comparison?days=100"
+    )
+
+    assert response.status_code == 422

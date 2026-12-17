@@ -547,6 +547,55 @@ class CogniStreamRepository:
     def simulate_policy(self, config: PolicyConfig) -> dict[str, Any]:
         events_df, _, _ = self._load_tables()
         return simulate_notification_policy(events_df, config)
+    def get_developer_comparison(
+        self, team_id: str = "all", days: int = 14
+    ) -> dict[str, Any]:
+        developers = self.get_developers(team_id=team_id, days=days)["developers"]
+
+        team_summaries = []
+        team_ids = sorted({dev["team_id"] for dev in developers})
+
+        for current_team in team_ids:
+            members = [dev for dev in developers if dev["team_id"] == current_team]
+            count = len(members)
+
+            team_summaries.append({
+                "team_id": current_team,
+                "team_name": members[0]["team_name"],
+                "developer_count": count,
+                "avg_deep_flow_hours": round(
+                    sum(d["deep_flow_hours"] for d in members) / count, 1
+                ),
+                "avg_cognitive_load": round(
+                    sum(d["avg_cognitive_load"] for d in members) / count, 1
+                ),
+                "total_commits": sum(d["commits"] for d in members),
+                "total_interruptions": sum(d["interruptions"] for d in members),
+            })
+
+        leaders = {}
+        if developers:
+            for metric in ("commits", "deep_flow_hours", "interruptions"):
+                leader = max(developers, key=lambda d: d[metric])
+                leaders[metric] = {
+                    "developer_id": leader["developer_id"],
+                    "name": leader["name"],
+                    "value": leader[metric],
+                }
+
+        ranked = sorted(
+            developers,
+            key=lambda d: d["deep_flow_hours"],
+            reverse=True,
+        )
+
+        return {
+            "team_id": team_id,
+            "days": days,
+            "developers": ranked,
+            "team_summaries": team_summaries,
+            "metric_leaders": leaders,
+        }
 
     def _read_runs(self) -> list[dict[str, Any]]:
         meta_path = self.processed_dir / "pipeline_runs.json"
