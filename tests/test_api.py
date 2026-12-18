@@ -150,3 +150,33 @@ def test_developer_comparison_rejects_invalid_days():
     )
 
     assert response.status_code == 422
+def test_developer_performance_endpoint():
+    response = client.get(
+        "/api/v1/developer-performance?team_id=all&days=14"
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+
+    assert data["team_id"] == "all"
+    assert data["days"] == 14
+    assert len(data["developers"]) == 12
+    assert 0 <= data["team_average_score"] <= 100
+
+    for developer in data["developers"]:
+        assert 0 <= developer["performance_score"] <= 100
+        assert developer["performance_category"] in [
+            "Excellent",
+            "Good",
+            "Developing",
+            "Needs Attention",
+        ]
+        assert "suggestions" in developer
+
+
+def test_developer_performance_rejects_invalid_days():
+    response = client.get(
+        "/api/v1/developer-performance?days=100"
+    )
+
+    assert response.status_code == 422

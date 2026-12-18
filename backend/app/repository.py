@@ -597,6 +597,104 @@ class CogniStreamRepository:
             "metric_leaders": leaders,
         }
 
+
+    def get_developer_performance(
+        self, team_id: str = "all", days: int = 14
+    ) -> dict[str, Any]:
+        developers = self.get_developers(
+            team_id=team_id, days=days
+        )["developers"]
+
+        if not developers:
+            return {
+                "team_id": team_id,
+                "days": days,
+                "developers": [],
+                "team_average_score": 0.0,
+            }
+
+        max_output_rate = max(
+            (d["commits"] / d["ide_hours"] if d["ide_hours"] > 0 else 0)
+            for d in developers
+        )
+
+        results = []
+
+        for dev in developers:
+            flow_score = min(dev["deep_flow_pct"], 100.0)
+
+            output_rate = (
+                dev["commits"] / dev["ide_hours"]
+                if dev["ide_hours"] > 0 else 0.0
+            )
+            output_score = (
+                output_rate / max_output_rate * 100
+                if max_output_rate > 0 else 0.0
+            )
+
+            interruption_score = max(
+                0.0, 100.0 - dev["interruptions"] * 5.0
+            )
+            cognitive_score = max(
+                0.0, 100.0 - dev["avg_cognitive_load"]
+            )
+
+            score = round(
+                flow_score * 0.40
+                + output_score * 0.25
+                + interruption_score * 0.15
+                + cognitive_score * 0.20,
+                1,
+            )
+
+            category = (
+                "Excellent" if score >= 80
+                else "Good" if score >= 65
+                else "Developing" if score >= 50
+                else "Needs Attention"
+            )
+
+            suggestions = []
+            if dev["deep_flow_pct"] < 50:
+                suggestions.append("Increase uninterrupted deep-work time")
+            if dev["interruptions"] >= 10:
+                suggestions.append("Reduce frequent interruptions")
+            if dev["avg_cognitive_load"] >= 60:
+                suggestions.append("Review workload and cognitive load")
+            if output_rate == 0:
+                suggestions.append("Review coding activity and output data")
+            if not suggestions:
+                suggestions.append("Maintain current productivity practices")
+
+            results.append({
+                "developer_id": dev["developer_id"],
+                "name": dev["name"],
+                "team_id": dev["team_id"],
+                "performance_score": score,
+                "performance_category": category,
+                "deep_flow_score": round(flow_score, 1),
+                "output_score": round(output_score, 1),
+                "interruption_score": round(interruption_score, 1),
+                "cognitive_health_score": round(cognitive_score, 1),
+                "suggestions": suggestions,
+            })
+
+        results.sort(
+            key=lambda d: d["performance_score"],
+            reverse=True,
+        )
+
+        return {
+            "team_id": team_id,
+            "days": days,
+            "developers": results,
+            "team_average_score": round(
+                sum(d["performance_score"] for d in results)
+                / len(results), 1
+            ),
+        }
+
+
     def _read_runs(self) -> list[dict[str, Any]]:
         meta_path = self.processed_dir / "pipeline_runs.json"
         if not meta_path.exists():

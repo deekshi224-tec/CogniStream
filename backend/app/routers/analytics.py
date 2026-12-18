@@ -69,3 +69,12 @@ def get_developer_comparison(
         team_id=team_id,
         days=days,
     )
+@router.get("/developer-performance")
+def get_developer_performance(
+    team_id: str = Query(default="all"),
+    days: int = Query(default=14, ge=1, le=60),
+):
+    return repo.get_developer_performance(
+        team_id=team_id,
+        days=days,
+    )
