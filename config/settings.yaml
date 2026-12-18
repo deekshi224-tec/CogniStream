@@ -1,0 +1,70 @@
+# CogniStream Configuration
+# Week 1: Mock API endpoints and extraction settings
+
+apis:
+  github:
+    base_url: "http://localhost:8001"
+    endpoints:
+      events: "/api/events"
+      repos: "/api/repos"
+    auth:
+      type: "token"
+      token: "${GITHUB_TOKEN}"
+    pagination:
+      page_size: 100
+      max_pages: 10
+
+  slack:
+    base_url: "http://localhost:8002"
+    endpoints:
+      messages: "/api/messages"
+      channels: "/api/channels"
+      users: "/api/users"
+    auth:
+      type: "bot_token"
+      token: "${SLACK_BOT_TOKEN}"
+    pagination:
+      page_size: 200
+      max_pages: 5
+
+  ide:
+    base_url: "http://localhost:8003"
+    endpoints:
+      activity: "/api/activity"
+      sessions: "/api/sessions"
+    auth:
+      type: "none"
+    pagination:
+      page_size: 500
+      max_pages: 20
+
+extraction:
+  cron: "0 2 * * *"
+  lookback_hours: 26
+  batch_size: 1000
+  retry_max_attempts: 3
+  retry_backoff_seconds: 5
+
+storage:
+  type: "sqlite"
+  path: "./data/cognistream.db"
+  clickhouse:
+    host: "localhost"
+    port: 8123
+    database: "cognistream"
+    user: "default"
+    password: "${CLICKHOUSE_PASSWORD}"
+
+logging:
+  level: "INFO"
+  format: "json"
+  file: "./logs/extraction.log"
+
+airflow:
+  dags_folder: "./dags"
+  default_args:
+    owner: "cognistream"
+    depends_on_past: false
+    start_date: "2024-01-01"
+    retries: 1
+    retry_delay_minutes: 5
