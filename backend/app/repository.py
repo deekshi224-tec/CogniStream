@@ -1,4 +1,4 @@
-"""Unified OLAP analytics repository supporting Polars Parquet (local) and ClickHouse."""
+﻿"""Unified OLAP analytics repository supporting Polars Parquet (local) and ClickHouse."""
 
 from __future__ import annotations
 
@@ -694,6 +694,86 @@ class CogniStreamRepository:
             ),
         }
 
+    def get_team_cognitive_load(
+        self, team_id: str = "all", days: int = 14
+    ) -> dict[str, Any]:
+        developers = self.get_developers(
+            team_id=team_id, days=days
+        )["developers"]
+
+        low_count = 0
+        medium_count = 0
+        high_count = 0
+
+        results = []
+
+        for dev in developers:
+            load = dev["avg_cognitive_load"]
+
+            if load >= 60:
+                category = "High"
+                high_count += 1
+            elif load >= 40:
+                category = "Medium"
+                medium_count += 1
+            else:
+                category = "Low"
+                low_count += 1
+
+            results.append({
+                "developer_id": dev["developer_id"],
+                "name": dev["name"],
+                "team_id": dev["team_id"],
+                "cognitive_load": round(load, 1),
+                "load_category": category,
+            })
+
+        results.sort(
+            key=lambda d: d["cognitive_load"],
+            reverse=True,
+        )
+
+        total = len(results)
+
+        average_load = (
+            round(
+                sum(d["cognitive_load"] for d in results)
+                / total, 1
+            )
+            if total else 0.0
+        )
+
+        recommendations = []
+
+        if high_count > 0:
+            recommendations.append(
+                "Review workload for high-load developers"
+            )
+
+        if medium_count > 0:
+            recommendations.append(
+                "Monitor workload and encourage regular breaks"
+            )
+
+        if total and high_count == 0 and medium_count == 0:
+            recommendations.append(
+                "Maintain current workload balance"
+            )
+
+        return {
+            "team_id": team_id,
+            "days": days,
+            "total_developers": total,
+            "average_cognitive_load": average_load,
+            "load_distribution": {
+                "low": low_count,
+                "medium": medium_count,
+                "high": high_count,
+            },
+            "developers": results,
+            "recommendations": recommendations,
+        }
+
 
     def _read_runs(self) -> list[dict[str, Any]]:
         meta_path = self.processed_dir / "pipeline_runs.json"
@@ -739,3 +819,4 @@ class CogniStreamRepository:
             "recent_runs": runs[:10],
             "clickhouse_schema_sql": schema_sql,
         }
+

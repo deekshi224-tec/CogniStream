@@ -180,3 +180,31 @@ def test_developer_performance_rejects_invalid_days():
     )
 
     assert response.status_code == 422
+def test_team_cognitive_load_endpoint():
+    response = client.get(
+        "/api/v1/team-cognitive-load?team_id=all&days=14"
+    )
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["team_id"] == "all"
+    assert data["days"] == 14
+    assert data["total_developers"] == 12
+    assert 0 <= data["average_cognitive_load"] <= 100
+
+    distribution = data["load_distribution"]
+    assert sum(distribution.values()) == 12
+
+    for developer in data["developers"]:
+        assert developer["load_category"] in [
+            "Low", "Medium", "High"
+        ]
+
+    assert isinstance(data["recommendations"], list)
+
+
+def test_team_cognitive_load_invalid_days():
+    response = client.get(
+        "/api/v1/team-cognitive-load?days=100"
+    )
+    assert response.status_code == 422
