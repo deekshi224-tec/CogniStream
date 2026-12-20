@@ -87,3 +87,14 @@ def get_team_cognitive_load(
         team_id=team_id,
         days=days,
     )
+
+
+@router.get("/developer-interruption-impact")
+def get_developer_interruption_impact(
+    team_id: str = Query(default="all"),
+    days: int = Query(default=14, ge=1, le=60),
+):
+    return repo.get_developer_interruption_impact(
+        team_id=team_id,
+        days=days,
+    )

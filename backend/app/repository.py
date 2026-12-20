@@ -819,4 +819,58 @@ class CogniStreamRepository:
             "recent_runs": runs[:10],
             "clickhouse_schema_sql": schema_sql,
         }
+ 
+    def get_developer_interruption_impact(
+        self, team_id: str = "all", days: int = 14
+    ) -> dict[str, Any]:
+        _, _, int_df = self._filter_scope(
+            *self._load_tables(), team_id=team_id, days=days
+        )
 
+        developers = self.get_developers(
+            team_id=team_id, days=days
+        )["developers"]
+
+        results = []
+
+        for dev in developers:
+            d_int = int_df.filter(
+                pl.col("developer_id") == dev["developer_id"]
+            )
+
+            lost_mins = (
+                float(d_int["lost_flow_mins"].sum())
+                if not d_int.is_empty() else 0.0
+            )
+
+            recovery_mins = (
+                float(d_int["recovery_tax_mins"].sum())
+                if not d_int.is_empty() else 0.0
+            )
+
+            peak_count = (
+                d_int.filter(pl.col("in_peak_flow") == True).height
+                if not d_int.is_empty() else 0
+            )
+
+            results.append({
+                "developer_id": dev["developer_id"],
+                "name": dev["name"],
+                "team_name": dev["team_name"],
+                "interruptions": d_int.height,
+                "lost_flow_hours": round(lost_mins / 60, 2),
+                "recovery_hours": round(recovery_mins / 60, 2),
+                "peak_interruptions": peak_count,
+                "top_trigger": dev["top_interruption_trigger"],
+            })
+
+        results.sort(
+            key=lambda row: row["lost_flow_hours"],
+            reverse=True,
+        )
+
+        return {
+            "team_id": team_id,
+            "days": days,
+            "developers": results,
+        }
