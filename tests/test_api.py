@@ -227,3 +227,27 @@ def test_developer_interruption_impact():
         assert dev["recovery_hours"] >= 0
         assert 0 <= dev["peak_interruptions"] <= dev["interruptions"]
         assert "top_trigger" in dev
+
+def test_focus_recovery_endpoint():
+    response = client.get(
+        "/api/v1/focus-recovery",
+        params={"days": 14},
+    )
+    assert response.status_code == 200
+    data = response.json()
+
+    assert data["days"] == 14
+    assert len(data["developers"]) > 0
+
+    for dev in data["developers"]:
+        assert dev["recovery_hours"] >= 0
+        assert dev["average_recovery_mins"] >= 0
+        assert 0 <= dev["peak_recovery_hours"] <= dev["recovery_hours"]
+
+
+def test_focus_recovery_invalid_days():
+    response = client.get(
+        "/api/v1/focus-recovery",
+        params={"days": 0},
+    )
+    assert response.status_code == 422

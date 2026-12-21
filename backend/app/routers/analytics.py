@@ -98,3 +98,14 @@ def get_developer_interruption_impact(
         team_id=team_id,
         days=days,
     )
+
+
+@router.get("/focus-recovery")
+def get_focus_recovery(
+    team_id: str = Query(default="all"),
+    days: int = Query(default=14, ge=1, le=60),
+):
+    return repo.get_focus_recovery(
+        team_id=team_id,
+        days=days,
+    )

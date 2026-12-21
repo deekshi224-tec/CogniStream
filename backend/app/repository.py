@@ -874,3 +874,59 @@ class CogniStreamRepository:
             "days": days,
             "developers": results,
         }
+
+    def get_focus_recovery(
+        self, team_id: str = "all", days: int = 14
+    ) -> dict[str, Any]:
+        _, _, int_df = self._filter_scope(
+            *self._load_tables(), team_id=team_id, days=days
+        )
+
+        developers = self.get_developers(
+            team_id=team_id, days=days
+        )["developers"]
+
+        results = []
+
+        for dev in developers:
+            events = int_df.filter(
+                pl.col("developer_id") == dev["developer_id"]
+            )
+
+            total_mins = (
+                float(events["recovery_tax_mins"].sum())
+                if not events.is_empty() else 0.0
+            )
+
+            peak_events = events.filter(
+                pl.col("in_peak_flow") == 1
+            )
+
+            peak_mins = (
+                float(peak_events["recovery_tax_mins"].sum())
+                if not peak_events.is_empty() else 0.0
+            )
+
+            results.append({
+                "developer_id": dev["developer_id"],
+                "name": dev["name"],
+                "team_id": dev["team_id"],
+                "interruptions": events.height,
+                "recovery_hours": round(total_mins / 60, 2),
+                "average_recovery_mins": round(
+                    total_mins / events.height
+                    if events.height else 0.0, 2
+                ),
+                "peak_recovery_hours": round(peak_mins / 60, 2),
+            })
+
+        results.sort(
+            key=lambda row: row["recovery_hours"],
+            reverse=True,
+        )
+
+        return {
+            "team_id": team_id,
+            "days": days,
+            "developers": results,
+        }
