@@ -930,3 +930,50 @@ class CogniStreamRepository:
             "days": days,
             "developers": results,
         }
+
+    def get_workload_distribution(
+        self, team_id: str = "all", days: int = 14
+    ) -> dict[str, Any]:
+        developers = self.get_developers(
+            team_id=team_id, days=days
+        )["developers"]
+
+        total_hours = sum(
+            dev["ide_hours"] for dev in developers
+        )
+
+        count = len(developers)
+        average_hours = total_hours / count if count else 0.0
+
+        results = []
+
+        for dev in developers:
+            hours = dev["ide_hours"]
+
+            results.append({
+                "developer_id": dev["developer_id"],
+                "name": dev["name"],
+                "team_id": dev["team_id"],
+                "workload_hours": hours,
+                "workload_share_pct": round(
+                    hours / total_hours * 100
+                    if total_hours else 0.0, 2
+                ),
+                "difference_from_average_hours": round(
+                    hours - average_hours, 2
+                ),
+            })
+
+        results.sort(
+            key=lambda row: row["workload_hours"],
+            reverse=True,
+        )
+
+        return {
+            "team_id": team_id,
+            "days": days,
+            "developer_count": count,
+            "total_workload_hours": round(total_hours, 2),
+            "average_workload_hours": round(average_hours, 2),
+            "developers": results,
+        }

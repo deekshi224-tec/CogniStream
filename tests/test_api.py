@@ -251,3 +251,39 @@ def test_focus_recovery_invalid_days():
         params={"days": 0},
     )
     assert response.status_code == 422
+
+def test_workload_distribution_endpoint():
+    response = client.get(
+        "/api/v1/workload-distribution",
+        params={"team_id": "all", "days": 14},
+    )
+    assert response.status_code == 200
+    data = response.json()
+
+    assert data["team_id"] == "all"
+    assert data["days"] == 14
+    assert data["developer_count"] == len(data["developers"])
+    assert data["developer_count"] > 0
+
+    total = data["total_workload_hours"]
+    assert total >= 0
+    assert abs(
+        sum(dev["workload_hours"] for dev in data["developers"]) - total
+    ) < 0.01
+
+    shares = sum(
+        dev["workload_share_pct"] for dev in data["developers"]
+    )
+    assert abs(shares - (100 if total else 0)) < 0.1
+
+    for dev in data["developers"]:
+        assert dev["workload_hours"] >= 0
+        assert 0 <= dev["workload_share_pct"] <= 100
+
+
+def test_workload_distribution_invalid_days():
+    response = client.get(
+        "/api/v1/workload-distribution",
+        params={"days": 0},
+    )
+    assert response.status_code == 422
