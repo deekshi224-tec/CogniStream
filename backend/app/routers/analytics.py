@@ -119,3 +119,13 @@ def get_workload_distribution(
         team_id=team_id,
         days=days,
     )
+
+@router.get("/workload-imbalance")
+def get_workload_imbalance(
+    team_id: str = Query(default="all"),
+    days: int = Query(default=14, ge=1, le=60),
+):
+    return repo.get_workload_imbalance(
+        team_id=team_id,
+        days=days,
+    )

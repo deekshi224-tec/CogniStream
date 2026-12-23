@@ -977,3 +977,41 @@ class CogniStreamRepository:
             "average_workload_hours": round(average_hours, 2),
             "developers": results,
         }
+
+    def get_workload_imbalance(
+        self, team_id: str = "all", days: int = 14
+    ) -> dict[str, Any]:
+        workload = self.get_workload_distribution(
+            team_id=team_id, days=days
+        )
+
+        average = workload["average_workload_hours"]
+        results = []
+        counts = {"High": 0, "Balanced": 0, "Low": 0}
+
+        for dev in workload["developers"]:
+            hours = dev["workload_hours"]
+
+            if average == 0:
+                category = "Balanced"
+            elif hours > average * 1.25:
+                category = "High"
+            elif hours < average * 0.75:
+                category = "Low"
+            else:
+                category = "Balanced"
+
+            counts[category] += 1
+
+            results.append({
+                **dev,
+                "workload_category": category,
+            })
+
+        return {
+            "team_id": team_id,
+            "days": days,
+            "average_workload_hours": average,
+            "workload_categories": counts,
+            "developers": results,
+        }

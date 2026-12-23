@@ -287,3 +287,20 @@ def test_workload_distribution_invalid_days():
         params={"days": 0},
     )
     assert response.status_code == 422
+
+def test_workload_imbalance_endpoint():
+    response = client.get(
+        "/api/v1/workload-imbalance",
+        params={"team_id": "all", "days": 14},
+    )
+
+    assert response.status_code == 200
+
+
+def test_workload_imbalance_invalid_days():
+    response = client.get(
+        "/api/v1/workload-imbalance",
+        params={"days": 0},
+    )
+
+    assert response.status_code == 422
