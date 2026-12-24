@@ -1015,3 +1015,62 @@ class CogniStreamRepository:
             "workload_categories": counts,
             "developers": results,
         }
+    def get_developer_burnout_risk(
+        self, team_id: str = "all", days: int = 14
+    ) -> dict[str, Any]:
+        developers = self.get_developers(
+            team_id=team_id, days=days
+        )["developers"]
+
+        results = []
+        counts = {"Low": 0, "Medium": 0, "High": 0}
+
+        for dev in developers:
+            load = min(100.0, max(0.0, dev["avg_cognitive_load"]))
+            flow_risk = 100.0 - min(100.0, dev["deep_flow_pct"])
+
+            hours = dev["ide_hours"]
+            recovery_risk = (
+                min(100.0, dev["context_tax_hours"] / hours * 100)
+                if hours > 0 else 0.0
+            )
+
+            interruption_risk = (
+                min(100.0, dev["interruptions"] / hours * 20)
+                if hours > 0 else 0.0
+            )
+
+            score = round(
+                load * 0.40
+                + recovery_risk * 0.25
+                + interruption_risk * 0.20
+                + flow_risk * 0.15,
+                1,
+            )
+
+            category = (
+                "High" if score >= 65
+                else "Medium" if score >= 40
+                else "Low"
+            )
+
+            counts[category] += 1
+
+            results.append({
+                "developer_id": dev["developer_id"],
+                "name": dev["name"],
+                "team_id": dev["team_id"],
+                "risk_score": score,
+                "risk_category": category,
+            })
+
+        results.sort(
+            key=lambda d: d["risk_score"], reverse=True
+        )
+
+        return {
+            "team_id": team_id,
+            "days": days,
+            "risk_categories": counts,
+            "developers": results,
+        }

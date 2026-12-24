@@ -129,3 +129,12 @@ def get_workload_imbalance(
         team_id=team_id,
         days=days,
     )
+@router.get("/developer-burnout-risk")
+def get_developer_burnout_risk(
+    team_id: str = Query(default="all"),
+    days: int = Query(default=14, ge=1, le=60),
+):
+    return repo.get_developer_burnout_risk(
+        team_id=team_id,
+        days=days,
+    )

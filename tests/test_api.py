@@ -304,3 +304,29 @@ def test_workload_imbalance_invalid_days():
     )
 
     assert response.status_code == 422
+def test_developer_burnout_risk_endpoint():
+    response = client.get(
+        "/api/v1/developer-burnout-risk",
+        params={"team_id": "all", "days": 14},
+    )
+    assert response.status_code == 200
+    data = response.json()
+
+    assert data["team_id"] == "all"
+    assert data["days"] == 14
+    assert len(data["developers"]) > 0
+
+    counts = data["risk_categories"]
+    assert sum(counts.values()) == len(data["developers"])
+
+    for dev in data["developers"]:
+        assert 0 <= dev["risk_score"] <= 100
+        assert dev["risk_category"] in {"Low", "Medium", "High"}
+
+
+def test_developer_burnout_risk_invalid_days():
+    response = client.get(
+        "/api/v1/developer-burnout-risk",
+        params={"days": 0},
+    )
+    assert response.status_code == 422
