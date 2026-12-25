@@ -1074,3 +1074,46 @@ class CogniStreamRepository:
             "risk_categories": counts,
             "developers": results,
         }
+
+
+    def get_team_focus_efficiency(
+        self, days: int = 14
+    ) -> dict[str, Any]:
+        teams = self.get_team_comparison(days=days)["teams"]
+
+        results = []
+        counts = {"High": 0, "Medium": 0, "Low": 0}
+
+        for team in teams:
+            efficiency = team["deep_flow_pct"]
+
+            category = (
+                "High" if efficiency >= 60
+                else "Medium" if efficiency >= 40
+                else "Low"
+            )
+
+            counts[category] += 1
+
+            results.append({
+                "team_id": team["team_id"],
+                "team_name": team["team_name"],
+                "ide_hours": team["ide_hours"],
+                "deep_flow_hours": team["deep_flow_hours"],
+                "focus_efficiency_pct": efficiency,
+                "efficiency_category": category,
+            })
+
+        results.sort(
+            key=lambda t: t["focus_efficiency_pct"],
+            reverse=True,
+        )
+
+        for rank, team in enumerate(results, start=1):
+            team["rank"] = rank
+
+        return {
+            "days": days,
+            "efficiency_categories": counts,
+            "teams": results,
+        }
