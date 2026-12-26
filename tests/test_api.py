@@ -359,3 +359,34 @@ def test_team_focus_efficiency_invalid_days():
         params={"days": 0},
     )
     assert response.status_code == 422
+
+def test_team_burnout_risk_endpoint():
+    response = client.get(
+        "/api/v1/team-burnout-risk",
+        params={"days": 14},
+    )
+    assert response.status_code == 200
+    data = response.json()
+
+    assert data["days"] == 14
+    teams = data["teams"]
+    assert len(teams) > 0
+    assert sum(data["risk_categories"].values()) == len(teams)
+
+    scores = [team["avg_risk_score"] for team in teams]
+    assert scores == sorted(scores, reverse=True)
+
+    for rank, team in enumerate(teams, start=1):
+        assert team["rank"] == rank
+        assert 0 <= team["avg_risk_score"] <= 100
+        assert team["developer_count"] > 0
+        assert 0 <= team["high_risk_count"] <= team["developer_count"]
+        assert team["risk_category"] in {"Low", "Medium", "High"}
+
+
+def test_team_burnout_risk_invalid_days():
+    response = client.get(
+        "/api/v1/team-burnout-risk",
+        params={"days": 0},
+    )
+    assert response.status_code == 422

@@ -146,3 +146,9 @@ def get_team_focus_efficiency(
     return repo.get_team_focus_efficiency(
         days=days,
     )
+
+@router.get("/team-burnout-risk")
+def get_team_burnout_risk(
+    days: int = Query(default=14, ge=1, le=60),
+):
+    return repo.get_team_burnout_risk(days=days)

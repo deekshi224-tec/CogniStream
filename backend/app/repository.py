@@ -1117,3 +1117,65 @@ class CogniStreamRepository:
             "efficiency_categories": counts,
             "teams": results,
         }
+
+
+    def get_team_burnout_risk(
+        self, days: int = 14
+    ) -> dict[str, Any]:
+        developers = self.get_developer_burnout_risk(
+            team_id="all", days=days
+        )["developers"]
+
+        results = []
+        counts = {"Low": 0, "Medium": 0, "High": 0}
+
+        for team_id, team_name in TEAMS.items():
+            members = [
+                dev for dev in developers
+                if dev["team_id"] == team_id
+            ]
+
+            if not members:
+                continue
+
+            avg_risk = round(
+                sum(dev["risk_score"] for dev in members)
+                / len(members),
+                1,
+            )
+
+            high_risk = sum(
+                dev["risk_category"] == "High"
+                for dev in members
+            )
+
+            category = (
+                "High" if avg_risk >= 65
+                else "Medium" if avg_risk >= 40
+                else "Low"
+            )
+
+            counts[category] += 1
+
+            results.append({
+                "team_id": team_id,
+                "team_name": team_name,
+                "developer_count": len(members),
+                "avg_risk_score": avg_risk,
+                "high_risk_count": high_risk,
+                "risk_category": category,
+            })
+
+        results.sort(
+            key=lambda team: team["avg_risk_score"],
+            reverse=True,
+        )
+
+        for rank, team in enumerate(results, start=1):
+            team["rank"] = rank
+
+        return {
+            "days": days,
+            "risk_categories": counts,
+            "teams": results,
+        }
