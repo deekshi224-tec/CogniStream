@@ -152,3 +152,13 @@ def get_team_burnout_risk(
     days: int = Query(default=14, ge=1, le=60),
 ):
     return repo.get_team_burnout_risk(days=days)
+
+@router.get("/productivity-consistency")
+def get_productivity_consistency(
+    team_id: str = Query(default="all"),
+    days: int = Query(default=14, ge=1, le=60),
+):
+    return repo.get_productivity_consistency(
+        team_id=team_id,
+        days=days,
+    )

@@ -1179,3 +1179,90 @@ class CogniStreamRepository:
             "risk_categories": counts,
             "teams": results,
         }
+
+    def get_productivity_consistency(
+        self, team_id: str = "all", days: int = 14
+    ) -> dict[str, Any]:
+        events_df, _, _ = self._filter_scope(
+            *self._load_tables(), team_id=team_id, days=days
+        )
+
+        results = []
+        counts = {"High": 0, "Medium": 0, "Low": 0}
+
+        for dev in DEVELOPERS:
+            if team_id != "all" and dev.team_id != team_id:
+                continue
+
+            dev_events = events_df.filter(
+                pl.col("developer_id") == dev.developer_id
+            )
+
+            output_events = dev_events.filter(
+                pl.col("event_type").is_in(
+                    ["commit", "ticket_closed"]
+                )
+            )
+
+            daily_output = (
+                output_events.group_by("event_date")
+                .len()
+                .sort("event_date")
+            )
+
+            values = (
+                daily_output["len"].to_list()
+                if not daily_output.is_empty() else []
+            )
+
+            active_days = len(values)
+            total_output = sum(values)
+
+            average = (
+                total_output / active_days
+                if active_days else 0.0
+            )
+
+            variance = (
+                sum((v - average) ** 2 for v in values)
+                / active_days
+                if active_days else 0.0
+            )
+
+            deviation = variance ** 0.5
+
+            consistency = (
+                max(0.0, 100.0 * (1 - deviation / average))
+                if average > 0 else 0.0
+            )
+
+            category = (
+                "High" if consistency >= 75
+                else "Medium" if consistency >= 50
+                else "Low"
+            )
+
+            counts[category] += 1
+
+            results.append({
+                "developer_id": dev.developer_id,
+                "name": dev.name,
+                "team_id": dev.team_id,
+                "active_days": active_days,
+                "total_output": total_output,
+                "average_daily_output": round(average, 2),
+                "consistency_score": round(consistency, 1),
+                "consistency_category": category,
+            })
+
+        results.sort(
+            key=lambda d: d["consistency_score"],
+            reverse=True
+        )
+
+        return {
+            "team_id": team_id,
+            "days": days,
+            "consistency_categories": counts,
+            "developers": results,
+        }
