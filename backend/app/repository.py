@@ -1266,3 +1266,81 @@ class CogniStreamRepository:
             "consistency_categories": counts,
             "developers": results,
         }
+    def get_developer_productivity_trends(
+        self, team_id: str = "all", days: int = 14
+    ) -> dict[str, Any]:
+        events_df, _, _ = self._filter_scope(
+            *self._load_tables(), team_id=team_id, days=days
+        )
+
+        results = []
+
+        for dev in DEVELOPERS:
+            if team_id != "all" and dev.team_id != team_id:
+                continue
+
+            output = events_df.filter(
+                (pl.col("developer_id") == dev.developer_id)
+                & pl.col("event_type").is_in(
+                    ["commit", "ticket_closed"]
+                )
+            )
+
+            dates = (
+                output["event_date"].unique().sort().to_list()
+                if not output.is_empty() else []
+            )
+
+            midpoint = len(dates) // 2
+            previous_dates = dates[:midpoint]
+            recent_dates = dates[midpoint:]
+
+            previous = output.filter(
+                pl.col("event_date").is_in(previous_dates)
+            ).height if previous_dates else 0
+
+            recent = output.filter(
+                pl.col("event_date").is_in(recent_dates)
+            ).height if recent_dates else 0
+
+            previous_avg = (
+                previous / len(previous_dates)
+                if previous_dates else 0.0
+            )
+
+            recent_avg = (
+                recent / len(recent_dates)
+                if recent_dates else 0.0
+            )
+
+            change = (
+                (recent_avg - previous_avg) / previous_avg * 100
+                if previous_avg > 0 else 0.0
+            )
+
+            if not previous_dates:
+                category = "Insufficient Data"
+            elif change > 10:
+                category = "Improving"
+            elif change < -10:
+                category = "Declining"
+            else:
+                category = "Stable"
+
+            results.append({
+                "developer_id": dev.developer_id,
+                "name": dev.name,
+                "team_id": dev.team_id,
+                "previous_output": previous,
+                "recent_output": recent,
+                "previous_daily_average": round(previous_avg, 2),
+                "recent_daily_average": round(recent_avg, 2),
+                "change_pct": round(change, 2),
+                "trend_category": category,
+            })
+
+        return {
+            "team_id": team_id,
+            "days": days,
+            "developers": results,
+        }

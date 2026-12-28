@@ -390,3 +390,27 @@ def test_team_burnout_risk_invalid_days():
         params={"days": 0},
     )
     assert response.status_code == 422
+
+
+def test_developer_productivity_trends_endpoint():
+    response = client.get(
+        "/api/v1/developer-productivity-trends",
+        params={"team_id": "all", "days": 14},
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+
+    assert data["team_id"] == "all"
+    assert data["days"] == 14
+    assert "developers" in data
+    assert isinstance(data["developers"], list)
+
+
+def test_developer_productivity_trends_invalid_days():
+    response = client.get(
+        "/api/v1/developer-productivity-trends",
+        params={"days": 100},
+    )
+
+    assert response.status_code == 422

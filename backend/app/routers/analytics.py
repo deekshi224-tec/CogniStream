@@ -162,3 +162,13 @@ def get_productivity_consistency(
         team_id=team_id,
         days=days,
     )
+
+@router.get("/developer-productivity-trends")
+def get_developer_productivity_trends(
+    team_id: str = Query(default="all"),
+    days: int = Query(default=14, ge=1, le=60),
+):
+    return repo.get_developer_productivity_trends(
+        team_id=team_id,
+        days=days,
+    )
