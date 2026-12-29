@@ -1344,3 +1344,88 @@ class CogniStreamRepository:
             "days": days,
             "developers": results,
         }
+
+
+    def get_developer_focus_stability(
+        self, team_id: str = "all", days: int = 14
+    ) -> dict[str, Any]:
+        _, flow_df, _ = self._filter_scope(
+            *self._load_tables(), team_id=team_id, days=days
+        )
+
+        results = []
+        counts = {"High": 0, "Medium": 0, "Low": 0}
+
+        for dev in DEVELOPERS:
+            if team_id != "all" and dev.team_id != team_id:
+                continue
+
+            blocks = flow_df.filter(
+                pl.col("developer_id") == dev.developer_id
+            )
+
+            daily = (
+                blocks.with_columns(
+                    pl.when(pl.col("is_deep_flow") == 1)
+                    .then(pl.col("duration_mins"))
+                    .otherwise(0.0)
+                    .alias("focus_mins")
+                )
+                .group_by("block_date")
+                .agg(pl.col("focus_mins").sum())
+                .sort("block_date")
+            )
+
+            values = (
+                daily["focus_mins"].to_list()
+                if not daily.is_empty() else []
+            )
+
+            active_days = len(values)
+            total = sum(values)
+            average = total / active_days if active_days else 0.0
+
+            variance = (
+                sum((v - average) ** 2 for v in values)
+                / active_days
+                if active_days else 0.0
+            )
+
+            deviation = variance ** 0.5
+
+            score = (
+                max(0.0, 100.0 * (1 - deviation / average))
+                if average > 0 else 0.0
+            )
+
+            category = (
+                "High" if score >= 75
+                else "Medium" if score >= 50
+                else "Low"
+            )
+
+            counts[category] += 1
+
+            results.append({
+                "developer_id": dev.developer_id,
+                "name": dev.name,
+                "team_id": dev.team_id,
+                "active_days": active_days,
+                "total_focus_hours": round(total / 60, 2),
+                "average_daily_focus_hours": round(average / 60, 2),
+                "focus_variability_hours": round(deviation / 60, 2),
+                "stability_score": round(score, 1),
+                "stability_category": category,
+            })
+
+        results.sort(
+            key=lambda d: d["stability_score"],
+            reverse=True,
+        )
+
+        return {
+            "team_id": team_id,
+            "days": days,
+            "stability_categories": counts,
+            "developers": results,
+        }

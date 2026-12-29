@@ -172,3 +172,13 @@ def get_developer_productivity_trends(
         team_id=team_id,
         days=days,
     )
+
+@router.get("/developer-focus-stability")
+def get_developer_focus_stability(
+    team_id: str = Query(default="all"),
+    days: int = Query(default=14, ge=1, le=60),
+):
+    return repo.get_developer_focus_stability(
+        team_id=team_id,
+        days=days,
+    )

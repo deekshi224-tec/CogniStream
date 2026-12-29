@@ -414,3 +414,32 @@ def test_developer_productivity_trends_invalid_days():
     )
 
     assert response.status_code == 422
+
+def test_developer_focus_stability_endpoint():
+    response = client.get(
+        "/api/v1/developer-focus-stability",
+        params={"team_id": "all", "days": 14},
+    )
+    assert response.status_code == 200
+    data = response.json()
+
+    assert data["team_id"] == "all"
+    assert data["days"] == 14
+    assert len(data["developers"]) > 0
+    assert sum(data["stability_categories"].values()) == len(data["developers"])
+
+    for dev in data["developers"]:
+        assert dev["active_days"] >= 0
+        assert dev["total_focus_hours"] >= 0
+        assert dev["average_daily_focus_hours"] >= 0
+        assert dev["focus_variability_hours"] >= 0
+        assert 0 <= dev["stability_score"] <= 100
+        assert dev["stability_category"] in {"High", "Medium", "Low"}
+
+
+def test_developer_focus_stability_invalid_days():
+    response = client.get(
+        "/api/v1/developer-focus-stability",
+        params={"days": 100},
+    )
+    assert response.status_code == 422
