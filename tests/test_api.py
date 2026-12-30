@@ -443,3 +443,25 @@ def test_developer_focus_stability_invalid_days():
         params={"days": 100},
     )
     assert response.status_code == 422
+
+def test_team_focus_stability_endpoint():
+    response = client.get(
+        "/api/v1/team-focus-stability?days=14"
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert "teams" in data
+    assert "team_count" in data
+    assert "stability_categories" in data
+    assert data["days"] == 14
+
+
+def test_team_focus_stability_rejects_invalid_days():
+    response = client.get(
+        "/api/v1/team-focus-stability?days=100"
+    )
+
+    assert response.status_code == 422

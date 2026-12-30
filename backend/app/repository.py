@@ -1429,3 +1429,66 @@ class CogniStreamRepository:
             "stability_categories": counts,
             "developers": results,
         }
+
+    def get_team_focus_stability(
+        self, days: int = 14
+    ) -> dict[str, Any]:
+        data = self.get_developer_focus_stability(
+            team_id="all",
+            days=days,
+        )
+
+        developers = data["developers"]
+        teams = []
+        counts = {"High": 0, "Medium": 0, "Low": 0}
+
+        team_ids = sorted({
+            dev["team_id"] for dev in developers
+        })
+
+        for team_id in team_ids:
+            members = [
+                dev for dev in developers
+                if dev["team_id"] == team_id
+            ]
+
+            average = sum(
+                dev["stability_score"] for dev in members
+            ) / len(members)
+
+            category = (
+                "High" if average >= 75
+                else "Medium" if average >= 50
+                else "Low"
+            )
+
+            counts[category] += 1
+
+            teams.append({
+                "team_id": team_id,
+                "developer_count": len(members),
+                "average_stability_score": round(average, 1),
+                "total_focus_hours": round(sum(
+                    dev["total_focus_hours"] for dev in members
+                ), 2),
+                "high_stability_count": sum(
+                    dev["stability_category"] == "High"
+                    for dev in members
+                ),
+                "stability_category": category,
+            })
+
+        teams.sort(
+            key=lambda team: team["average_stability_score"],
+            reverse=True,
+        )
+
+        for rank, team in enumerate(teams, start=1):
+            team["rank"] = rank
+
+        return {
+            "days": days,
+            "team_count": len(teams),
+            "stability_categories": counts,
+            "teams": teams,
+        }
