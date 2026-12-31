@@ -1492,3 +1492,66 @@ class CogniStreamRepository:
             "stability_categories": counts,
             "teams": teams,
         }
+
+
+    def get_team_productivity_consistency(
+        self, days: int = 14
+    ) -> dict[str, Any]:
+        developers = self.get_productivity_consistency(
+            team_id="all",
+            days=days,
+        )["developers"]
+
+        teams = []
+        counts = {"High": 0, "Medium": 0, "Low": 0}
+
+        team_ids = sorted({
+            dev["team_id"] for dev in developers
+        })
+
+        for team_id in team_ids:
+            members = [
+                dev for dev in developers
+                if dev["team_id"] == team_id
+            ]
+
+            average = sum(
+                dev["consistency_score"] for dev in members
+            ) / len(members)
+
+            category = (
+                "High" if average >= 75
+                else "Medium" if average >= 50
+                else "Low"
+            )
+
+            counts[category] += 1
+
+            teams.append({
+                "team_id": team_id,
+                "developer_count": len(members),
+                "average_consistency_score": round(average, 1),
+                "total_output": sum(
+                    dev["total_output"] for dev in members
+                ),
+                "high_consistency_count": sum(
+                    dev["consistency_category"] == "High"
+                    for dev in members
+                ),
+                "consistency_category": category,
+            })
+
+        teams.sort(
+            key=lambda team: team["average_consistency_score"],
+            reverse=True,
+        )
+
+        for rank, team in enumerate(teams, start=1):
+            team["rank"] = rank
+
+        return {
+            "days": days,
+            "team_count": len(teams),
+            "consistency_categories": counts,
+            "teams": teams,
+        }

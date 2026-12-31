@@ -465,3 +465,35 @@ def test_team_focus_stability_rejects_invalid_days():
     )
 
     assert response.status_code == 422
+
+def test_team_productivity_consistency():
+    response = client.get(
+        "/api/v1/team-productivity-consistency?days=14"
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+
+    assert data["days"] == 14
+    assert data["team_count"] == len(data["teams"])
+    assert data["team_count"] > 0
+
+    for team in data["teams"]:
+        assert "team_id" in team
+        assert "developer_count" in team
+        assert "average_consistency_score" in team
+        assert "total_output" in team
+        assert "high_consistency_count" in team
+        assert "rank" in team
+        assert team["consistency_category"] in (
+            "High", "Medium", "Low"
+        )
+        assert 0 <= team["average_consistency_score"] <= 100
+
+
+def test_team_productivity_consistency_invalid_days():
+    response = client.get(
+        "/api/v1/team-productivity-consistency?days=100"
+    )
+
+    assert response.status_code == 422

@@ -188,3 +188,11 @@ def get_team_focus_stability(
     days: int = Query(default=14, ge=1, le=60),
 ):
     return repo.get_team_focus_stability(days=days)
+
+@router.get("/team-productivity-consistency")
+def get_team_productivity_consistency(
+    days: int = Query(default=14, ge=1, le=60),
+):
+    return repo.get_team_productivity_consistency(
+        days=days,
+    )
