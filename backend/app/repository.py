@@ -1,4 +1,4 @@
-﻿"""Unified OLAP analytics repository supporting Polars Parquet (local) and ClickHouse."""
+"""Unified OLAP analytics repository supporting Polars Parquet (local) and ClickHouse."""
 
 from __future__ import annotations
 
@@ -1495,10 +1495,10 @@ class CogniStreamRepository:
 
 
     def get_team_productivity_consistency(
-        self, days: int = 14
+        self, team_id: str = "all", days: int = 14
     ) -> dict[str, Any]:
         developers = self.get_productivity_consistency(
-            team_id="all",
+            team_id=team_id,
             days=days,
         )["developers"]
 
@@ -1555,3 +1555,84 @@ class CogniStreamRepository:
             "consistency_categories": counts,
             "teams": teams,
         }
+
+
+    def get_developer_context_switching(
+        self, team_id: str = "all", days: int = 14
+    ) -> dict[str, Any]:
+        _, _, int_df = self._filter_scope(
+            *self._load_tables(),
+            team_id=team_id,
+            days=days,
+        )
+
+        developers = self.get_developers(
+            team_id=team_id,
+            days=days,
+        )["developers"]
+
+        results = []
+        counts = {"High": 0, "Medium": 0, "Low": 0}
+
+        for dev in developers:
+            events = int_df.filter(
+                pl.col("developer_id") == dev["developer_id"]
+            )
+
+            total = events.height
+
+            recovery_mins = (
+                float(events["recovery_tax_mins"].sum())
+                if total else 0.0
+            )
+
+            peak_count = (
+                events.filter(
+                    pl.col("in_peak_flow") == True
+                ).height
+                if total else 0
+            )
+
+            peak_pct = (
+                peak_count / total * 100
+                if total else 0.0
+            )
+
+            avg_recovery = (
+                recovery_mins / total
+                if total else 0.0
+            )
+
+            category = (
+                "High" if peak_pct >= 60
+                else "Medium" if peak_pct >= 30
+                else "Low"
+            )
+
+            counts[category] += 1
+
+            results.append({
+                "developer_id": dev["developer_id"],
+                "name": dev["name"],
+                "team_id": dev["team_id"],
+                "interruptions": total,
+                "peak_interruptions": peak_count,
+                "peak_interruption_pct": round(peak_pct, 1),
+                "average_recovery_mins": round(avg_recovery, 2),
+                "top_trigger": dev["top_interruption_trigger"],
+                "severity_category": category,
+            })
+
+        results.sort(
+            key=lambda row: row["peak_interruption_pct"],
+            reverse=True,
+        )
+
+        return {
+            "team_id": team_id,
+            "days": days,
+            "severity_categories": counts,
+            "developers": results,
+        }
+
+

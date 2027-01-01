@@ -191,8 +191,21 @@ def get_team_focus_stability(
 
 @router.get("/team-productivity-consistency")
 def get_team_productivity_consistency(
+    team_id: str = Query(default="all"),
     days: int = Query(default=14, ge=1, le=60),
 ):
     return repo.get_team_productivity_consistency(
+        team_id=team_id,
+        days=days,
+    )
+
+
+@router.get("/developer-context-switching")
+def get_developer_context_switching(
+    team_id: str = Query(default="all"),
+    days: int = Query(default=14, ge=1, le=60),
+):
+    return repo.get_developer_context_switching(
+        team_id=team_id,
         days=days,
     )
